@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mundinhoalan — direção de arte. Made in Sergipe, Brazil.</title>
+<meta name="description" content="mundinhoalan é o estúdio de direção de arte do Alan Goes. O óbvio também precisa ser dito — só não de forma óbvia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/Observer.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/CustomEase.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<style>
+:root{
+  --papel:#F3F0EA; --tinta:#1F1712; --acida:#E6318A;
+  --ph:#DAD5CB;
+  --font:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --gutter:clamp(20px,4vw,64px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --cortina:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+html.home-ativa,html.home-ativa body{overflow:hidden;height:100%}
+body{margin:0;background:#000;color:var(--papel);font-family:var(--font);font-size:clamp(15px,1.05vw,18px);line-height:1.45;font-variation-settings:"wdth" 100;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p{margin:0 0 1em;max-width:60ch}
+.display{font-weight:900;font-variation-settings:"wdth" 75;line-height:.86;letter-spacing:-.025em;text-transform:uppercase}
+.tag{font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag::before{content:"[ "}.tag::after{content:" ]"}
+.pill{display:inline-block;padding:11px 20px;border-radius:999px;background:var(--papel);color:var(--tinta);font-weight:700;font-size:14px;transition:transform .2s,background .2s;cursor:pointer;border:0;font-family:inherit}
+.pill:hover{background:var(--acida);transform:translateY(-1px)}
+:focus-visible{outline:3px solid var(--acida);outline-offset:3px}
+section{padding:clamp(80px,11vw,180px) var(--gutter)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:18px var(--gutter);mix-blend-mode:difference;color:#fff;pointer-events:none;opacity:0;transition:opacity .6s ease}
+body.pronto nav{opacity:1}
+nav a,nav button{pointer-events:auto}
+nav .brand{font-weight:800;font-size:18px;letter-spacing:-.01em;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;padding:0}
+nav .pill{background:#fff;color:#000;transition:opacity .4s ease,transform .4s var(--ease)}
+body.fora nav .pill{opacity:0;transform:translateY(-8px);pointer-events:none}
+
+/* ---------- preloader ---------- */
+#preloader{position:fixed;inset:0;z-index:100;background:var(--tinta);color:var(--papel);display:grid;place-items:center;padding:var(--gutter);transition:transform 1.1s var(--cortina)}
+#preloader .oi{font-size:clamp(40px,7vw,120px);font-weight:900;font-variation-settings:"wdth" 78;letter-spacing:-.03em;line-height:.9;text-transform:uppercase;display:flex;gap:.25em;flex-wrap:wrap;justify-content:center}
+#preloader .oi span{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+#preloader.p1 .oi span:nth-child(1){opacity:1;transform:none}
+#preloader.p2 .oi span:nth-child(2){opacity:1;transform:none}
+#preloader.p2 .oi span:nth-child(3){opacity:1;transform:none;transition-delay:.12s}
+#preloader .sub{position:absolute;bottom:var(--gutter);left:var(--gutter);font-size:13px;opacity:0;transition:opacity .5s}
+#preloader.p2 .sub{opacity:.7;transition-delay:.3s}
+#preloader.sobe{transform:translateY(-100%)}
+#preloader.fim{display:none}
+
+/* ---------- cortina de transição (mantida) ---------- */
+#curtain{position:fixed;inset:0;z-index:90;background:var(--acida);color:var(--tinta);display:grid;place-items:center;transform:translateY(100%);pointer-events:none;font-weight:800;font-size:18px;transition:transform .85s var(--cortina)}
+#curtain.cobre{transform:translateY(0);pointer-events:auto}
+#curtain.sai{transform:translateY(-100%)}
+#curtain.reset{transition:none;transform:translateY(100%)}
+
+/* ---------- fundo ambiente: imagem do card ativo em tela cheia ---------- */
+#ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#000}
+#ambient .cam{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(60px) brightness(.4) saturate(1.1);opacity:0;transform:scale(1.04);will-change:opacity,transform}
+#site{position:relative;z-index:1}
+
+/* ---------- galeria 3D ---------- */
+.galeria{position:relative;height:100vh;height:100svh;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+.galeria.arrastando{cursor:grabbing}
+.galeria.arrastando .card a{pointer-events:none}
+.cena{position:absolute;inset:0;perspective:var(--P,1500px);perspective-origin:50% 50%}
+.esfera{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.card{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);margin-left:calc(var(--cw)/-2);margin-top:calc(var(--ch)/-2);transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,filter,opacity;opacity:0}
+.card a{display:block;position:relative;width:100%;height:100%;border-radius:clamp(14px,1.4vw,24px);overflow:hidden;background:#111;box-shadow:0 24px 48px rgba(0,0,0,.45);transform:translateZ(0);isolation:isolate}
+.card .img{position:absolute;inset:0;background:var(--cor);background-size:cover;background-position:center;transform:scale(1.001);will-change:transform}
+.card .img small{position:absolute;left:14px;top:12px;font-size:11px;opacity:.28;letter-spacing:.02em}
+.card .veu{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,0) 38%,rgba(0,0,0,0) 62%,rgba(0,0,0,.35));pointer-events:none}
+.card .pblur{position:absolute;left:0;right:0;bottom:0;height:58%;pointer-events:none;opacity:0}
+.card .pblur i{position:absolute;inset:0;display:block}
+.card .pblur i:nth-child(1){backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);mask-image:linear-gradient(to bottom,transparent 0%,#000 28%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 28%)}
+.card .pblur i:nth-child(2){backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);mask-image:linear-gradient(to bottom,transparent 22%,#000 50%);-webkit-mask-image:linear-gradient(to bottom,transparent 22%,#000 50%)}
+.card .pblur i:nth-child(3){backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);mask-image:linear-gradient(to bottom,transparent 44%,#000 72%);-webkit-mask-image:linear-gradient(to bottom,transparent 44%,#000 72%)}
+.card .pblur i:nth-child(4){backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);mask-image:linear-gradient(to bottom,transparent 64%,#000 92%);-webkit-mask-image:linear-gradient(to bottom,transparent 64%,#000 92%)}
+.card .pblur i:nth-child(5){backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);mask-image:linear-gradient(to bottom,transparent 80%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 80%,#000 100%);background:linear-gradient(to bottom,transparent,rgba(0,0,0,.45))}
+.card .ui{position:absolute;inset:auto 0 0 0;padding:clamp(14px,1.6vw,26px);color:#fff;opacity:0;transform:translateY(10px);pointer-events:none}
+.card .ui b{display:block;font-weight:800;font-size:clamp(17px,1.5vw,24px);letter-spacing:-.025em;line-height:1.02}
+.galeria .dica{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:12px;opacity:.4;pointer-events:none}
+html.no-motion .galeria{position:static;height:auto;padding:120px var(--gutter) 60px;cursor:default}
+html.no-motion .cena{position:static;perspective:none}
+html.no-motion .esfera{position:static;width:auto;height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+html.no-motion .card{position:static;margin:0;width:auto;height:380px;opacity:1}
+html.no-motion .card .ui{opacity:1;transform:none}
+
+/* ---------- reveals ---------- */
+.rv{--d:0ms}
+.rv .wd{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
+.rv .wd>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease);transition-delay:var(--d)}
+.rv.in .wd>span{transform:none}
+html.no-motion .rv .wd>span{transform:none}
+
+/* ---------- botão fechar (projeto e páginas) ---------- */
+.fechar{position:fixed;top:14px;right:var(--gutter);z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(20,16,16,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;opacity:0;transform:scale(.8);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease),background .25s}
+.fechar:hover{background:var(--acida);border-color:var(--acida)}
+.fechar svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;transition:transform .5s var(--ease)}
+.fechar:hover svg{transform:rotate(90deg)}
+.fechar.on{opacity:1;transform:none;pointer-events:auto}
+.fechar.escuro{color:var(--tinta);border-color:rgba(31,23,18,.3);background:rgba(243,240,234,.55)}
+.fechar.escuro:hover{color:#fff}
+
+/* ---------- seções (agora dentro das páginas) ---------- */
+.papel{background:var(--papel);color:var(--tinta)}
+.verbo{position:relative;min-height:100vh;display:grid;align-content:center;gap:clamp(32px,5vw,72px);background:#141010}
+.verbo h2{font-size:clamp(64px,15vw,260px);color:var(--acida);margin:0}
+.verbo h2 .l2{display:block;padding-left:22vw}
+.verbo .tese{max-width:52ch;font-size:clamp(17px,1.3vw,21px);font-weight:500;margin-left:auto;margin-right:8vw}
+.verbo .tese p{max-width:none}
+.sobre{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,96px);align-items:start;min-height:100vh}
+.sobre h2{font-size:clamp(34px,4.6vw,76px);margin:0 0 .6em;line-height:.95;letter-spacing:-.03em;font-weight:900;font-variation-settings:"wdth" 80}
+.sobre .texto p{font-size:clamp(17px,1.4vw,24px);font-weight:600;line-height:1.3;max-width:34ch}
+.sobre .retrato{position:relative;aspect-ratio:3/4;background:var(--ph);display:grid;place-items:center;font-size:13px}
+.sobre .mais{display:inline-block;margin-top:8px;font-weight:700;border-bottom:2px solid currentColor;background:none;border-top:0;border-left:0;border-right:0;font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;padding:0}
+.metodo{min-height:100vh}
+.metodo .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
+.metodo h2{font-size:clamp(34px,5vw,84px);margin:0;letter-spacing:-.03em;font-weight:900;font-variation-settings:"wdth" 80;line-height:.95;max-width:12ch}
+.atos{list-style:none;margin:0;padding:0;counter-reset:ato;border-top:1px solid currentColor}
+.atos li{display:grid;grid-template-columns:80px 1fr 1.6fr;gap:24px;padding:22px 0;border-bottom:1px solid currentColor;counter-increment:ato;align-items:baseline}
+.atos li::before{content:"0" counter(ato);font-weight:900;font-size:clamp(22px,2vw,30px);letter-spacing:-.03em}
+.atos h3{margin:0;font-size:clamp(20px,1.8vw,28px);font-weight:800;letter-spacing:-.02em}
+.atos p{margin:0;max-width:52ch}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);min-height:100vh;align-content:center}
+.kit h2{font-size:clamp(34px,5vw,84px);margin:0 0 .3em;letter-spacing:-.03em;font-weight:900;font-variation-settings:"wdth" 80;line-height:.95}
+.kit .frase{font-size:clamp(18px,1.6vw,26px);font-weight:600;max-width:24ch}
+.kit ul{list-style:none;margin:0;padding:0;border-top:1px solid currentColor}
+.kit li{padding:14px 0;border-bottom:1px solid currentColor;display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.kit li span{font-weight:400;opacity:.7;text-align:right}
+footer{padding:clamp(60px,8vw,120px) var(--gutter) 40px;display:grid;gap:clamp(48px,8vw,120px);min-height:100vh;align-content:center;background:#141010}
+.colunas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.colunas .tag{display:block;margin-bottom:12px;opacity:.6}
+.colunas a,.colunas button{display:block;font-weight:600;margin:6px 0;background:none;border:0;color:inherit;font-family:inherit;font-size:inherit;padding:0;cursor:pointer;text-align:left}
+.colunas .chamada{font-size:clamp(20px,1.8vw,28px);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.assinatura{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.assinatura .nome{font-size:clamp(48px,12vw,220px);font-weight:900;font-variation-settings:"wdth" 70;letter-spacing:-.035em;line-height:.8;text-transform:uppercase}
+.creditos{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px}
+@media(max-width:820px){.sobre,.kit{grid-template-columns:1fr}.colunas{grid-template-columns:1fr}.assinatura{flex-direction:column;align-items:start}.atos li{grid-template-columns:52px 1fr}.atos p{grid-column:2}}
+
+/* ---------- páginas (seções abertas a partir do projeto) ---------- */
+#paginas{display:none;position:relative}
+#paginas>*{display:none}
+#paginas>.ativa{display:block}
+#paginas>section.ativa{display:grid}
+#paginas>.verbo.ativa,#paginas>.sobre.ativa,#paginas>.kit.ativa{display:grid}
+#paginas>.metodo.ativa{display:block}
+.rodape-pagina{padding:40px var(--gutter) 120px;display:flex;gap:12px;flex-wrap:wrap}
+.papel .rodape-pagina .pill{background:var(--tinta);color:var(--papel)}
+.papel .rodape-pagina .pill:hover{background:var(--acida);color:var(--tinta)}
+
+/* ---------- página de projeto (mantida) ---------- */
+#projeto{display:none;position:relative}
+.ph{position:relative;height:100vh;overflow:hidden;color:#fff;background:#141010}
+.ph .img{position:absolute;inset:0;background:var(--cor);background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.ph .img.on{opacity:1;transform:scale(1)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 65%,rgba(0,0,0,.5));pointer-events:none}
+.ph .titulo{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 12vw;z-index:2}
+.ph .titulo h1{margin:0;font-size:clamp(34px,6vw,96px);max-width:14ch}
+.ph .titulo h1 .ch{display:inline-block;opacity:0;transform:translateY(40%);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.ph .titulo h1.in .ch{opacity:1;transform:none}
+.ph .lista{position:absolute;top:50%;transform:translateY(-50%);z-index:3;font-size:14px;line-height:1.9;list-style:none;margin:0;padding:0}
+.ph .lista.esq{left:var(--gutter)}
+.ph .lista.dir{right:var(--gutter);text-align:right}
+.ph .lista li{opacity:.45;transition:opacity .3s,transform .3s var(--ease);position:relative;cursor:pointer}
+.ph .lista li:hover{opacity:.9}
+.ph .lista li.ativo{opacity:1;font-weight:700}
+.ph .lista.esq li.ativo::before{content:"•";position:absolute;left:-14px}
+.ph .lista.dir li::after{content:"•";position:absolute;right:-14px;opacity:0;transition:opacity .3s}
+.ph .lista.dir li:hover::after{opacity:1}
+.ph .lista.dir .rotulo{opacity:.35;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:default;margin-bottom:6px}
+.ph .lista.dir .rotulo:hover{opacity:.35}
+.ph .lista.dir .rotulo::after{content:none}
+.ph .lista.dir.troca li{opacity:0;transform:translateX(8px);transition:none}
+.ph .base{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(20px,3vw,36px);z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px;font-size:12px}
+.ph .base .meta{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap;opacity:.85}
+.ph .base .meta small{display:block;opacity:.6;font-size:11px;margin-bottom:2px}
+.ph .base .contador{display:flex;align-items:center;gap:10px;opacity:.85;font-weight:600}
+.ph .base .contador i{display:block;width:44px;height:1px;background:#fff;opacity:.6}
+.ph .base .dirb{text-align:right;opacity:.8}
+.ph .tags{position:absolute;left:var(--gutter);top:clamp(72px,9vw,110px);z-index:3;font-size:12px;opacity:.6;display:flex;gap:10px;flex-wrap:wrap}
+.corpo{padding:0}
+.corpo .bloco{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,5vw,80px);padding:clamp(60px,8vw,120px) var(--gutter)}
+.corpo .bloco h2{font-size:clamp(26px,3.2vw,52px);margin:0;letter-spacing:-.03em;font-weight:900;font-variation-settings:"wdth" 80;line-height:.95}
+.corpo .bloco p{font-size:clamp(16px,1.2vw,20px);max-width:52ch}
+.corpo .imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 var(--gutter) 16px}
+.corpo .imgs div{aspect-ratio:4/3;background:var(--ph);display:grid;place-items:center;font-size:13px;color:var(--tinta)}
+.corpo .imgs div:nth-child(even){background:#CFC9BD;transform:translateY(48px)}
+.corpo .imgs.uma{grid-template-columns:1fr}
+.corpo .imgs.uma div{aspect-ratio:16/8;transform:none}
+.corpo .voltar{display:inline-block;margin:80px var(--gutter) 120px}
+@media(max-width:820px){.ph .lista.esq{display:none}.ph .lista.dir{right:auto;left:var(--gutter);text-align:left;top:auto;bottom:clamp(120px,22vw,180px);transform:none}.ph .lista.dir li::after{content:none}.ph .tags{display:none}.corpo .bloco{grid-template-columns:1fr}.ph .base{grid-template-columns:1fr;gap:8px}.ph .base .dirb{text-align:left}}
+</style>
+</head>
+<body>
+<div id="preloader" aria-hidden="true">
+  <div class="oi"><span>oi,</span><span>eu</span><span>cheguei</span></div>
+  <div class="sub">mundinhoalan · direção de arte · Made in Sergipe, Brazil</div>
+</div>
+<div id="curtain" aria-hidden="true"><span>mundinhoalan</span></div>
+<div id="ambient" aria-hidden="true"><div class="cam"></div><div class="cam"></div></div>
+
+<nav aria-label="principal">
+  <button class="brand" id="brand" type="button">mundinhoalan</button>
+  <button class="pill" id="navContato" type="button">bora desobviar?</button>
+</nav>
+
+<button class="fechar" id="fecharProjeto" type="button" aria-label="fechar projeto e voltar pros trabalhos">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+</button>
+<button class="fechar escuro" id="fecharPagina" type="button" aria-label="fechar e voltar pro projeto">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+</button>
+
+<div id="site">
+
+<!-- ============ HOME = só a galeria ============ -->
+<div id="home">
+  <section class="galeria" id="galeria" aria-label="projetos">
+    <div class="cena"><div class="esfera" id="esfera"></div></div>
+    <div class="dica">arraste · role · clique</div>
+  </section>
+</div>
+
+<!-- ============ PÁGINA DE PROJETO ============ -->
+<article id="projeto" aria-hidden="true">
+  <header class="ph" id="ph">
+    <div class="img" id="imgA"></div>
+    <div class="img" id="imgB"></div>
+    <div class="titulo"><h1 class="display" id="ptitulo"></h1></div>
+    <div class="tags" id="ptags"></div>
+    <ul class="lista esq" id="listaEsq" aria-label="outros projetos"></ul>
+    <ul class="lista dir" id="listaDir" aria-label="menu do site"></ul>
+    <div class="base">
+      <div class="meta" id="pmeta"></div>
+      <div class="contador"><span id="pidx">01</span><i></i><span id="ptot">09</span></div>
+      <div class="dirb" id="pprob"></div>
+    </div>
+  </header>
+  <div class="corpo papel">
+    <div class="bloco"><h2 class="rv">01 problematizando</h2><p id="pobvio"></p></div>
+    <div class="imgs"><div>[ os caminhos · descarte 1 ]</div><div>[ os caminhos · descarte 2 ]</div></div>
+    <div class="bloco"><h2 class="rv">03 a solução</h2><p id="pdesob"></p></div>
+    <div class="imgs uma"><div>[ peça principal ]</div></div>
+    <div class="imgs"><div>[ projeção 1 ]</div><div>[ projeção 2 ]</div><div>[ projeção 3 ]</div><div>[ projeção 4 ]</div></div>
+    <div class="bloco"><h2 class="rv">04 as projeções</h2><p>[ resultado, aplicações, o que continua funcionando sem mim ]</p></div>
+    <button class="pill voltar" id="voltar" type="button" style="background:var(--tinta);color:var(--papel)">voltar pros trabalhos</button>
+  </div>
+</article>
+
+<!-- ============ PÁGINAS: seções abertas pelo menu do projeto ============ -->
+<div id="paginas" aria-hidden="true">
+
+<section class="verbo" data-pagina="verbo" aria-labelledby="verbo">
+  <h2 class="display" id="verbo"><span class="rv">desob</span><span class="l2 rv">viar</span></h2>
+  <div class="tese">
+    <p>Verbo inventado. Pegar o que todo mundo já sabe que precisa ser dito e achar a forma que ninguém esperava de dizer.</p>
+    <p>Seu cliente precisa vender, sua cidade precisa atrair gente, seu evento precisa lotar. Isso é óbvio, e eu não vou fingir que não é. O que eu não aceito é que o óbvio seja dito de forma óbvia — porque aí ele não foi projetado, foi copiado.</p>
+  </div>
+  <div class="rodape-pagina"><button class="pill" type="button" data-pagina-ir="sobre">quem escreve isso</button><button class="pill" type="button" data-volta-projeto>voltar pro projeto</button></div>
+</section>
+
+<section class="sobre papel" data-pagina="sobre" aria-labelledby="sob">
+  <div class="texto">
+    <span class="tag">sobre</span>
+    <h2 id="sob" class="rv">Antes que pense: não sou vagabundo, não sou poeta e nem artista.</h2>
+    <p>Sou designer gráfico e publicitário, sergipano, com treze anos de campanha, licitação, capa de livro, cardápio de coxinha e outdoor de prefeitura nas costas.</p>
+    <p>Em algum momento o studio cansou de ser studio. Cansou de cardápio. Cansou de "solução". Cansou de entregar a peça bonita sem poder mostrar o raciocínio que fez ela ficar bonita.</p>
+    <p>mundinhoalan é onde esse raciocínio mora. Alan Goes é quem assina.</p>
+    <button class="mais" type="button" data-pagina-ir="metodo">como eu trabalho</button>
+    <div class="rodape-pagina" style="padding-left:0"><button class="pill" type="button" data-volta-projeto>voltar pro projeto</button></div>
+  </div>
+  <div class="retrato">[ retrato · lifestyle, não pose ]</div>
+</section>
+
+<section class="metodo papel" data-pagina="metodo" aria-labelledby="met">
+  <div class="cab">
+    <h2 id="met" class="rv">Capa irreverente, miolo rigoroso.</h2>
+    <p style="max-width:40ch;margin:0">Todo trabalho chega com humor na entrada e método no corpo. O humor nunca enfraquece o método. É assim que eu apresento, entrego — e ganho licitação.</p>
+  </div>
+  <ol class="atos">
+    <li><h3>problematizando</h3><p>O que precisa ser dito, pra quem, e por que do jeito que está não funciona. O briefing é respeitado — e depois reformulado.</p></li>
+    <li><h3>os caminhos</h3><p>O que eu tentei e joguei fora, mostrado. Se a solução era previsível, ela não foi projetada, foi copiada.</p></li>
+    <li><h3>a solução</h3><p>Cada decisão de cor, grade, tipo e tom com um porquê que eu consigo dizer em voz alta.</p></li>
+    <li><h3>as projeções</h3><p>A marca na rua, no celular, no papel — e um kit pra ela continuar funcionando sem mim.</p></li>
+  </ol>
+  <div class="rodape-pagina" style="padding-left:0;padding-right:0"><button class="pill" type="button" data-pagina-ir="kit">o kit vivo</button><button class="pill" type="button" data-volta-projeto>voltar pro projeto</button></div>
+</section>
+
+<section class="kit papel" data-pagina="kit" aria-labelledby="kitt">
+  <div>
+    <h2 id="kitt" class="rv">Kit vivo</h2>
+    <p class="frase">A marca continua funcionando na segunda-feira.</p>
+    <p>Marca boa não é a que fica linda na apresentação. É a que o cliente consegue usar no dia seguinte, sozinho. Toda identidade pode sair daqui com um site da marca, pronto pra copiar e colar, com cada elemento explicado.</p>
+    <div class="rodape-pagina" style="padding-left:0"><button class="pill" type="button" data-pagina-ir="contato">bora desobviar?</button><button class="pill" type="button" data-volta-projeto>voltar pro projeto</button></div>
+  </div>
+  <ul>
+    <li>logotipo <span>versões, lockups, claro e escuro</span></li>
+    <li>cores e tipografia <span>com o porquê de cada uma</span></li>
+    <li>stickers e hashtags <span>prontos pro story</span></li>
+    <li>ícones <span>desenhados pra marca</span></li>
+    <li>elementos em movimento <span>copiar e colar no vídeo</span></li>
+    <li>vocabulário da marca <span>o nome de cada coisa</span></li>
+  </ul>
+</section>
+
+<footer data-pagina="contato" id="contato">
+  <div class="colunas">
+    <div><span class="tag">contato</span><div class="chamada">bora desobviar?</div><a href="mailto:alangoesvn@gmail.com">alangoesvn@gmail.com</a><a href="https://wa.me/5579996534313">+55 79 9 9653 4313</a></div>
+    <div><span class="tag">social</span><a href="https://instagram.com/mundinhoalan">instagram</a><a href="#">behance</a><a href="#">linkedin</a></div>
+    <div><span class="tag">info</span><button type="button" data-pagina-ir="sobre">sobre</button><button type="button" data-ir-home>trabalhos</button><button type="button" data-pagina-ir="kit">kit vivo</button><button type="button" data-pagina-ir="metodo">método</button></div>
+  </div>
+  <div class="assinatura"><div class="nome">mundinho</div><div style="font-size:13px;opacity:.6">© 2026</div><div class="nome">alan</div></div>
+  <div class="creditos"><div><b>mundinhoalan</b> — direção de arte por <b>Alan Goes</b>. [ razão social · CNPJ ]</div><div>Made in Sergipe, Brazil.</div></div>
+  <div class="rodape-pagina" style="padding:0"><button class="pill" type="button" data-volta-projeto>voltar pro projeto</button><button class="pill" type="button" data-ir-home>ver os trabalhos</button></div>
+</footer>
+
+</div><!-- /#paginas -->
+</div><!-- /#site -->
+
+<script>
+/* ====================== DADOS ====================== */
+/* img: caminho de uma foto real (cover). Sem img, o card usa o gradiente `cor` como placeholder. */
+const PROJETOS=[
+ {id:'coxinharia',nome:'Coxinharia',titulo:'Menos texto, mais coxinha',problema:'key visual de impacto',cliente:'Coxinharia',ano:'2024',cor:'linear-gradient(160deg,#c2521f,#7a4424 45%,#2a1c14)',img:'',tags:['key visual','humor','cardápio','impresso'],obvio:'Coma uma coxinha.',desob:'Tomates colhidos por lhamas silvestres nas Ilhas Maldivas, dançarinas belgas treinadas pela NASA — e você lendo isso em vez de comer.'},
+ {id:'sao-cristovao',nome:'São Cristóvão',titulo:'O novo tempo',problema:'campanha institucional pública',cliente:'Prefeitura de São Cristóvão',ano:'2025',cor:'linear-gradient(160deg,#8fa596,#55665a 45%,#1e1a16)',img:'',tags:['institucional','outdoor','tipografia','fotografia'],obvio:'A gestão está trabalhando.',desob:'Tipografia de letterpress gasta e flare de arco-íris sobre gente de verdade — campanha de prefeitura sem cara de prefeitura.'},
+ {id:'otavio',nome:'Otávio 11',titulo:'Tô colado',problema:'campanha política',cliente:'Otávio Sobral',ano:'2020',cor:'linear-gradient(160deg,#4d7be6,#27458f 45%,#1a1a22)',img:'',tags:['política','stickers','digital','motion'],obvio:'Vote no candidato.',desob:'O número virou sticker, o candidato virou memoji, a campanha virou coisa que se cola no celular.'},
+ {id:'jonas',nome:'Team Jonas',titulo:'No seu ritmo',problema:'marca do zero + kit vivo',cliente:'Jonas · personal trainer',ano:'2025',cor:'linear-gradient(160deg,#6b7cf0,#3247c2 45%,#1a1a24)',img:'',tags:['branding','arrudeios','kit vivo','motion'],obvio:'Fitness é preto, branco e vermelho.',desob:'Uma marca que se movimenta — os arrudeios — e um kit online que o Jonas usa toda segunda sem precisar de mim.'},
+ {id:'cortes',nome:'Cortes por Di',titulo:'Uma pausa',problema:'marca do zero',cliente:'Diogo Santos · hairstylist',ano:'2025',cor:'linear-gradient(160deg,#e0673a,#9a4326 45%,#241812)',img:'',tags:['branding','identidade','aplicações','papelaria'],obvio:'Corte de cabelo.',desob:'Uma pausa entre parênteses. A marca é o respiro que o corte dá.'},
+ {id:'forro',nome:'Forró Caju',titulo:'Tradição que bate forte',problema:'linguagem de rede social',cliente:'Prefeitura de Aracaju',ano:'2021',cor:'linear-gradient(160deg,#d4506f,#8a3044 45%,#22161a)',img:'',tags:['social','evento','live','colagem'],obvio:'O forró vai ser online.',desob:'A tela do celular virou palco, com bandeirinha, comentário e coração de live desenhados na peça.'},
+ {id:'verao-caju',nome:'Verão Caju',titulo:'Verão Caju',problema:'evento / sazonal',cliente:'Prefeitura de Aracaju',ano:'2026',cor:'linear-gradient(160deg,#4fd0b3,#2f8a78 45%,#162220)',img:'',tags:['identidade','evento','sazonal','ações'],obvio:'[ o óbvio deste case ]',desob:'[ como foi desobviado ]'},
+ {id:'aracaju',nome:'Aracaju',titulo:'O verão inteiro mora aqui',problema:'campanha de turismo',cliente:'Aracaju',ano:'2026',cor:'linear-gradient(160deg,#f2a83a,#c2771f 45%,#261c12)',img:'',tags:['turismo','campanha','storyboard','filme'],obvio:'[ o óbvio ]',desob:'[ o desobviado ]'},
+ {id:'itau',nome:'Itaú × Madonna',titulo:'Cem anos',problema:'editorial de precisão',cliente:'Itaú',ano:'2024',cor:'linear-gradient(160deg,#a86bc4,#66407a 45%,#1e1824)',img:'',tags:['editorial','capa','diagramação','acabamento'],obvio:'[ o óbvio ]',desob:'[ o desobviado ]'}
+];
+const SECOES=[
+ {id:'verbo',nome:'desobviar'},
+ {id:'sobre',nome:'sobre'},
+ {id:'metodo',nome:'método'},
+ {id:'kit',nome:'kit vivo'},
+ {id:'contato',nome:'contato'}
+];
+
+(function(){
+  const $=s=>document.querySelector(s);
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esfera=$('#esfera'), gal=$('#galeria');
+  const home=$('#home'), proj=$('#projeto'), paginas=$('#paginas'), curtain=$('#curtain'), pre=$('#preloader');
+  const fecharProjeto=$('#fecharProjeto'), fecharPagina=$('#fecharPagina');
+  const fundo=(p)=>p.img?`url(${p.img}) center/cover, ${p.cor}`:p.cor;
+
+  gsap.registerPlugin(Observer,ScrollTrigger,CustomEase);
+  CustomEase.create('suave','.2,.8,.2,1');
+  CustomEase.create('cortina','.7,0,.2,1');
+
+  /* ---------- fundo ambiente (crossfade entre duas camadas) ---------- */
+  const cams=[...document.querySelectorAll('#ambient .cam')]; let camFrente=0, ambTimer=null;
+  function ambiente(p){
+    clearTimeout(ambTimer);
+    const nova=cams[1-camFrente], velha=cams[camFrente];
+    nova.style.background=fundo(p); camFrente=1-camFrente;
+    gsap.killTweensOf(cams);
+    gsap.fromTo(nova,{opacity:0,scale:1.08},{opacity:1,scale:1.02,duration:1.1,ease:'suave',overwrite:'auto'});
+    gsap.to(velha,{opacity:0,duration:.9,ease:'power2.out',overwrite:'auto'});
+  }
+  function ambienteSome(){
+    clearTimeout(ambTimer);
+    ambTimer=setTimeout(()=>gsap.to(cams,{opacity:0,duration:1.2,ease:'power2.out',overwrite:'auto'}),120);
+  }
+
+  /* ---------- cards ---------- */
+  const COLS=12, ROWS=3;
+  for(let t=0;t<COLS*ROWS;t++){
+    const col=t%COLS,row=Math.floor(t/COLS);
+    const i=(col+row*5)%PROJETOS.length, p=PROJETOS[i];
+    const d=document.createElement('div');d.className='card';d.dataset.i=i;d.dataset.col=col;d.dataset.row=row;
+    d.innerHTML=`<a href="#p-${p.id}" data-case="${i}" draggable="false" aria-label="${p.nome}">
+      <div class="img" style="background:${fundo(p)}"><small>${p.img?'':'[ imagem · '+p.nome+' ]'}</small></div>
+      <div class="veu"></div>
+      <div class="pblur"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ui"><b>${p.nome}</b></div>
+    </a>`;
+    esfera.appendChild(d);
+  }
+  const cards=[...esfera.children];
+
+  cards.forEach(c=>{
+    const a=c.firstElementChild, img=a.querySelector('.img'), pb=a.querySelector('.pblur'), ui=a.querySelector('.ui'), layers=[...pb.children];
+    c._hover=false;
+    c.addEventListener('pointerenter',e=>{
+      if(e.pointerType==='touch'||c.style.pointerEvents==='none')return;
+      c._hover=true; ambiente(PROJETOS[c.dataset.i]);
+      gsap.to(img,{scale:1.06,duration:1.1,ease:'suave',overwrite:'auto'});
+      gsap.to(pb,{opacity:1,duration:.55,ease:'power2.out',overwrite:'auto'});
+      gsap.fromTo(layers,{y:14},{y:0,duration:.8,ease:'suave',stagger:.03,overwrite:'auto'});
+      gsap.to(ui,{opacity:1,y:0,duration:.6,ease:'suave',delay:.08,overwrite:'auto'});
+    });
+    c.addEventListener('pointerleave',()=>{
+      c._hover=false; ambienteSome();
+      gsap.to(img,{scale:1.001,duration:1,ease:'suave',overwrite:'auto'});
+      gsap.to(pb,{opacity:0,duration:.5,ease:'power2.out',overwrite:'auto'});
+      gsap.to(ui,{opacity:0,y:10,duration:.4,ease:'power2.out',overwrite:'auto'});
+    });
+  });
+
+  /* ---------- reveals ---------- */
+  function split(el){if(el.dataset.split)return;const w=el.textContent.trim().split(/\s+/);el.textContent='';w.forEach((x,i)=>{const m=document.createElement('span');m.className='wd';const s=document.createElement('span');s.textContent=x;s.style.transitionDelay=(i*60)+'ms';m.appendChild(s);el.appendChild(m);if(i<w.length-1)el.appendChild(document.createTextNode(' '));});el.dataset.split='1';}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});
+  function bindReveals(scope){scope.querySelectorAll('.rv').forEach(el=>{split(el);el.classList.remove('in');io.observe(el);});}
+
+  /* ---------- Lenis + GSAP no mesmo ticker ---------- */
+  let lenis=null;
+  function initLenis(){
+    if(rm||!window.Lenis||lenis)return;
+    lenis=new Lenis({lerp:.11,wheelMultiplier:1.1,smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));
+    gsap.ticker.lagSmoothing(0);
+    document.documentElement.classList.add('lenis');
+    lenis.stop();
+  }
+  window.addEventListener('load',initLenis);
+  const scrollTo=(el,imm)=>{if(lenis)lenis.scrollTo(el,{immediate:!!imm});else if(typeof el==='number')window.scrollTo(0,el);else el.scrollIntoView({behavior:imm?'auto':'smooth'});};
+
+  /* ---------- fallback sem motion ---------- */
+  if(rm){document.documentElement.classList.add('no-motion');pre.classList.add('fim');document.body.classList.add('pronto');}
+  else document.documentElement.classList.add('home-ativa');
+
+  /* ---------- esfera 3D ---------- */
+  const G={R:0,P:1500,cw:0,ch:0,stepX:30};
+  const seed=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+  function medir(){
+    const w=innerWidth, mob=w<820;
+    G.cw=mob?Math.round(Math.max(150,w*.42)):Math.round(Math.min(320,w*.2)); G.ch=Math.round(G.cw*1.25);
+    G.R=mob?Math.round(Math.max(280,w*.8)):Math.round(Math.min(900,Math.max(560,w*.5)));
+    G.P=mob?950:1500; G.stepX=mob?44:31;
+    esfera.style.setProperty('--cw',G.cw+'px'); esfera.style.setProperty('--ch',G.ch+'px');
+    $('.cena').style.setProperty('--P',G.P+'px');
+    cards.forEach((c,k)=>{
+      const col=+c.dataset.col,row=+c.dataset.row;
+      c._ry=col*(360/COLS)+(row%2?(360/COLS)/2:0)+(seed(k)-.5)*7;
+      c._rx=(1-row)*G.stepX+(seed(k+99)-.5)*6;
+      c._rz=(seed(k+7)-.5)*70;
+    });
+  }
+  medir(); addEventListener('resize',medir);
+
+  const rot={y:0,x:0,vy:0,vx:0,tiltX:0,tiltY:0,smear:0};
+  const alvo={tiltX:0,tiltY:0};
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);};
+
+  let dragging=false, moved=0, obs=null;
+  if(!rm){
+    obs=Observer.create({
+      target:gal, type:'wheel,touch,pointer', dragMinimum:3, preventDefault:true, tolerance:4,
+      onPress:()=>{moved=0;},
+      onDragStart:()=>{dragging=true;gal.classList.add('arrastando');},
+      onDrag:s=>{moved+=Math.abs(s.deltaX)+Math.abs(s.deltaY);rot.vy+=s.deltaX*.016;rot.vx-=s.deltaY*.010;},
+      onDragEnd:()=>{dragging=false;setTimeout(()=>{gal.classList.remove('arrastando');moved=0;},60);},
+      onWheel:s=>{rot.vy+=(-s.deltaY*.014)+(-s.deltaX*.010);}
+    });
+    gal.addEventListener('pointermove',e=>{alvo.tiltY=(e.clientX/innerWidth-.5)*6;alvo.tiltX=-(e.clientY/innerHeight-.5)*5;});
+    gal.addEventListener('pointerleave',()=>{alvo.tiltX=0;alvo.tiltY=0;});
+  }
+
+  let rodando=false;
+  function tick(){
+    rot.y+=rot.vy; rot.x=clamp(rot.x+rot.vx,-22,22);
+    rot.vy*=.935; rot.vx*=.90;
+    if(!dragging&&Math.abs(rot.vy)<.02)rot.vy+=.0035;        // deriva lenta: nunca para
+    rot.tiltX+=(alvo.tiltX-rot.tiltX)*.05; rot.tiltY+=(alvo.tiltY-rot.tiltY)*.05;
+    const smAlvo=clamp(rot.vy*2.2,-6,6);                     // smear direcional, suave
+    rot.smear+=(smAlvo-rot.smear)*.12;
+    const mblur=Math.abs(rot.smear)*.35;
+    const ry=rot.y+rot.tiltY, rx=rot.x+rot.tiltX;
+    const pronto=document.body.classList.contains('pronto');
+    cards.forEach(c=>{
+      let ay=c._ry+ry; ay=((ay+180)%360+360)%360-180;
+      const ax=c._rx+rx;
+      const dist=Math.hypot(ay*1.05,ax*1.2)/80;
+      const fora=smooth(.3,1.15,dist);
+      const blur=fora*2.4+mblur;
+      let op=1-smooth(.42,1.08,dist);
+      if(Math.abs(ay)>92)op=0;
+      const sc=(1-fora*.16)*(c._hover?1.035:1);
+      c.style.transform=`rotateY(${ay.toFixed(2)}deg) rotateX(${ax.toFixed(2)}deg) translateZ(${-G.R+c._rz}px) skewX(${rot.smear.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      c.style.filter=blur>.06?`blur(${blur.toFixed(2)}px)`:'none';
+      c.style.opacity=pronto?op.toFixed(3):0;
+      c.style.zIndex=Math.round(100-dist*100);
+      c.style.pointerEvents=op<.3?'none':'';
+    });
+  }
+  function ligar(){if(!rodando&&!rm){rodando=true;gsap.ticker.add(tick);obs&&obs.enable();}}
+  function desligar(){if(rodando){rodando=false;gsap.ticker.remove(tick);obs&&obs.disable();}}
+  ligar();
+
+  /* ---------- preloader ---------- */
+  if(!rm){
+    setTimeout(()=>pre.classList.add('p1'),120);
+    setTimeout(()=>pre.classList.add('p2'),820);
+    setTimeout(()=>{pre.classList.add('sobe');document.body.classList.add('pronto');rot.vy=1.2;},2100);
+    setTimeout(()=>pre.classList.add('fim'),3300);
+  }
+
+  /* ---------- página de projeto ---------- */
+  const imgs=[$('#imgA'),$('#imgB')]; let frente=0, atual=0;
+  const h1=$('#ptitulo');
+  function chars(txt){h1.classList.remove('in');h1.innerHTML='';txt.split('').forEach((ch,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=ch===' '?' ':ch;s.style.transitionDelay=(i*25)+'ms';h1.appendChild(s);});}
+  function menuSecoes(){
+    const dir=$('#listaDir'); dir.classList.add('troca');
+    dir.innerHTML=`<li class="rotulo">mundinhoalan</li>`+SECOES.map((s,k)=>`<li data-pagina-ir="${s.id}" style="transition-delay:${k*50}ms">${s.nome}</li>`).join('');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>dir.classList.remove('troca')));
+  }
+  function preencher(i,anim){
+    const p=PROJETOS[i]; atual=i;
+    $('#listaEsq').innerHTML=PROJETOS.map((q,k)=>`<li class="${k===i?'ativo':''}" data-k="${k}">${q.nome}</li>`).join('');
+    $('#ptags').innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('<span>·</span>');
+    menuSecoes();
+    $('#pmeta').innerHTML=`<span><small>cliente</small>${p.cliente}</span><span><small>criação</small>mundinhoalan</span><span><small>direção de arte</small>Alan Goes</span><span><small>ano</small>${p.ano}</span>`;
+    $('#pidx').textContent=String(i+1).padStart(2,'0'); $('#ptot').textContent=String(PROJETOS.length).padStart(2,'0');
+    $('#pprob').textContent=p.problema; $('#pobvio').textContent='O óbvio: '+p.obvio; $('#pdesob').textContent='Desobviado: '+p.desob;
+    chars(p.titulo);
+    const nova=imgs[1-frente], velha=imgs[frente];
+    nova.style.background=fundo(p);
+    if(anim){requestAnimationFrame(()=>{nova.classList.add('on');velha.classList.remove('on');});frente=1-frente;setTimeout(()=>h1.classList.add('in'),250);}
+    else{nova.style.transition='none';nova.classList.add('on');velha.classList.remove('on');frente=1-frente;requestAnimationFrame(()=>nova.style.transition='');}
+    $('#listaEsq').querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>{const k=+li.dataset.k;if(k!==atual)preencher(k,true);}));
+  }
+  function cortina(troca){
+    curtain.classList.remove('reset','sai'); curtain.classList.add('cobre');
+    setTimeout(()=>{troca();curtain.classList.add('sai');},900);
+    setTimeout(()=>{curtain.classList.remove('cobre','sai');curtain.classList.add('reset');},1850);
+  }
+
+  function mostrar(qual){
+    home.style.display=qual==='home'?'':'none';
+    proj.style.display=qual==='projeto'?'block':'none'; proj.setAttribute('aria-hidden',qual!=='projeto');
+    paginas.style.display=qual==='pagina'?'block':'none'; paginas.setAttribute('aria-hidden',qual!=='pagina');
+    document.documentElement.classList.toggle('home-ativa',qual==='home'&&!rm);
+    document.body.classList.toggle('fora',qual!=='home');
+    fecharProjeto.classList.toggle('on',qual==='projeto');
+    fecharPagina.classList.toggle('on',qual==='pagina');
+    if(qual==='home'){ligar();if(lenis)lenis.stop();}
+    else{desligar();if(lenis)lenis.start();}
+    gsap.to(cams,{opacity:0,duration:.6,overwrite:'auto'});
+  }
+  function goCase(i){
+    if(rm){preencher(i,false);mostrar('projeto');h1.classList.add('in');window.scrollTo(0,0);bindReveals(proj);return;}
+    cortina(()=>{
+      preencher(i,false); mostrar('projeto');
+      scrollTo(0,true); bindReveals(proj);
+      setTimeout(()=>h1.classList.add('in'),350);
+    });
+  }
+  function goHome(){
+    if(rm){mostrar('home');window.scrollTo(0,0);return;}
+    cortina(()=>{mostrar('home');window.scrollTo(0,0);rot.vy=.9;});
+  }
+  function goPagina(id){
+    const alvoEl=paginas.querySelector(`[data-pagina="${id}"]`); if(!alvoEl)return;
+    const troca=()=>{
+      [...paginas.children].forEach(s=>s.classList.toggle('ativa',s===alvoEl));
+      mostrar('pagina'); scrollTo(0,true); bindReveals(alvoEl);
+    };
+    if(rm){troca();return;}
+    cortina(troca);
+  }
+  function voltaProjeto(){
+    if(rm){mostrar('projeto');window.scrollTo(0,0);return;}
+    cortina(()=>{mostrar('projeto');scrollTo(0,true);h1.classList.add('in');});
+  }
+
+  document.querySelectorAll('a[data-case]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(moved>6)return;goCase(+a.dataset.case);}));
+  $('#voltar').addEventListener('click',goHome);
+  fecharProjeto.addEventListener('click',goHome);
+  fecharPagina.addEventListener('click',voltaProjeto);
+  $('#brand').addEventListener('click',()=>{if(home.style.display!=='none')return;goHome();});
+  $('#navContato').addEventListener('click',()=>{if(paginas.style.display==='block'&&paginas.querySelector('[data-pagina="contato"]').classList.contains('ativa'))return;goPagina('contato');});
+  document.addEventListener('click',e=>{
+    const ir=e.target.closest('[data-pagina-ir]'); if(ir){goPagina(ir.dataset.paginaIr);return;}
+    if(e.target.closest('[data-volta-projeto]')){voltaProjeto();return;}
+    if(e.target.closest('[data-ir-home]')){goHome();}
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    if(paginas.style.display==='block')voltaProjeto();
+    else if(proj.style.display==='block')goHome();
+  });
+})();
+</script>
+</body>
+</html>
