@@ -1,2 +1,20 @@
-node_modules/
+# Sistema
 .DS_Store
+__MACOSX/
+node_modules/
+
+# Vídeos ficam no Drive, fora do Git
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.m4v
+*.webm
+*.avi
+*.mkv
+*.wmv
+*.flv
+*.mpg
+*.mpeg
+
+# Arquivos acima de 20 MB também ficam fora (listar aqui pelo caminho quando surgirem)
