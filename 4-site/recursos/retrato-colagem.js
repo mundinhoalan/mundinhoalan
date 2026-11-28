@@ -84,7 +84,7 @@
   function fita(g,x,y,w,ang){ g.save(); g.translate(x,y); g.rotate(ang); g.fillStyle='rgba(243,240,234,.82)'; g.fillRect(-w/2,-w*.16,w,w*.32); g.restore(); }
   function etiqueta(g,txt,x,y){ g.font='600 10px "General Sans", Arial, sans-serif'; const w=g.measureText(txt).width+8;
     g.fillStyle=ACIDA; g.fillRect(x,y-12,w,13); g.fillStyle=TINTA; g.fillText(txt,x+4,y-2.5); }
-  const fonteDisplay=(g,px)=>{ g.font=`900 ${px}px Archivo, "Arial Narrow", Arial, sans-serif`; try{ g.fontStretch='condensed'; }catch(e){} };
+  const fonteDisplay=(g,px)=>{ g.font=`900 ${px}px "ArchivoCond", Archivo, "Arial Narrow", Arial, sans-serif`; try{ g.fontStretch='condensed'; }catch(e){} };
 
   function fazMomento(forca){
     const n=Math.round(sorteio(...AJUSTE.quadros)), pal=pega(PALETAS), nf=Math.random()<.35?3:4, pecas=[];
