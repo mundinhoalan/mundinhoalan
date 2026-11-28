@@ -12,7 +12,8 @@
   const DESOBVIAR={
     email:'alangoesvn@gmail.com',
     whatsapp:'5579996534313',
-    envio:{ triagem:'', newsletter:'' },   // cole aqui o endereço (POST com JSON) do serviço escolhido
+    newsletter:false,   // a newsletter fica pra depois; true volta com o bloco (rodapé, cases, pra todes) e com a opção na triagem
+    envio:{ triagem:'https://formspree.io/f/xvkayyow', newsletter:'https://formspree.io/f/xvkayyow' },   // cole aqui o endereço (POST com JSON) do serviço escolhido
     secoes:{ manifesto:'desobviar', trajetoria:'sobre' }   // as seções do site pros botões da confirmação
   };
 
@@ -75,10 +76,10 @@
 .dsb-news .dsb-news-f input{width:100%;min-width:0;font:inherit;font-size:1rem;color:inherit;background:transparent;border:0;border-bottom:1.5px solid currentColor;border-radius:0;padding:12px 2px;outline:none}
 .dsb-news .dsb-news-f input::placeholder{color:inherit;opacity:.85}
 .dsb-news .dsb-news-f input:focus-visible{border-bottom-color:var(--dsb-roxo);box-shadow:0 2px 0 0 var(--dsb-roxo)}
-.dsb-news .dsb-news-f input[aria-invalid="true"]{border-bottom-color:#E6318A}
+.dsb-news .dsb-news-f input[aria-invalid="true"]{border-bottom-color:#70E59C}
 .dsb-news .dsb-news-f button{font:700 .875rem/1 "General Sans","Helvetica Neue",Arial,sans-serif;padding:14px 20px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;
   white-space:nowrap;transition:background .18s,color .18s,transform .18s cubic-bezier(.22,1,.36,1)}
-.dsb-news .dsb-news-f button:hover{background:var(--dsb-sol);color:#1F1712;border-color:var(--dsb-sol);transform:translateY(-1px)}
+.dsb-news .dsb-news-f button:hover{background:var(--dsb-sol);color:#102C26;border-color:var(--dsb-sol);transform:translateY(-1px)}
 .dsb-news .dsb-news-f button:active{transform:scale(.97)}
 .dsb-news .dsb-news-f button:focus-visible{outline:3px solid var(--dsb-roxo);outline-offset:3px}
 .dsb-news .dsb-news-m{grid-column:1/-1;margin:0;min-height:1.4em;font-size:.8125rem;line-height:1.4}
@@ -88,8 +89,8 @@
 `;
   const CSS=CSS_NEWS+`
 html.dsb-trava{overflow:hidden!important}
-.dsb-gatilho{margin-top:clamp(18px,2.4vw,30px);border:0;font-family:inherit;cursor:pointer;background:var(--tinta,#1F1712);color:var(--papel,#F3F0EA)}
-.dsb{--papel:#F3F0EA;--tinta:#1F1712;--sol:#FFD21A;--roxo:#7A3CFF;--acida:#E6318A;position:fixed;inset:0;z-index:96;display:grid;place-items:center;
+.dsb-gatilho{margin-top:clamp(18px,2.4vw,30px);border:0;font-family:inherit;cursor:pointer;background:var(--tinta,#102C26);color:var(--papel,#F3F0EA)}
+.dsb{--papel:#F3F0EA;--tinta:#102C26;--sol:#FFD21A;--roxo:#7A3CFF;--acida:#70E59C;position:fixed;inset:0;z-index:96;display:grid;place-items:center;
   font-family:"General Sans","Helvetica Neue",Arial,sans-serif;color:var(--tinta)}
 .dsb[hidden]{display:none}
 .dsb-fundo{position:absolute;inset:0;background:rgb(20 16 14 / .74)}
@@ -156,7 +157,7 @@ html.dsb-trava{overflow:hidden!important}
 .dsb-dupla+.dsb-dica,.dsb-dica.contato{margin-top:clamp(18px,3vh,28px)}
 .dsb-campo input:focus,.dsb-campo textarea:focus{border-bottom-color:var(--roxo);box-shadow:0 2px 0 0 var(--roxo)}
 .dsb-campo [aria-invalid="true"]{border-bottom-color:var(--acida);box-shadow:0 2px 0 0 var(--acida)}
-.dsb-erro{margin:6px 0 0;font-size:.8125rem;font-weight:600;color:#B0145F;min-height:0}
+.dsb-erro{margin:6px 0 0;font-size:.8125rem;font-weight:600;color:#3FBF78;min-height:0}
 .dsb-erro:empty{display:none}
 .dsb-dupla{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(16px,2.4vw,28px)}
 .dsb-optin{display:flex;gap:12px;align-items:flex-start;margin-top:clamp(20px,3vh,30px);font-size:.875rem;line-height:1.45;cursor:pointer;max-width:60ch}
@@ -184,7 +185,7 @@ html.dsb-trava{overflow:hidden!important}
 .dsb-nota{margin:14px 0 0;font-size:.875rem;line-height:1.45;opacity:.8;max-width:52ch}
 .dsb-nota a{color:inherit}
 .dsb .sq{white-space:nowrap}
-.dsb-falha{margin:16px 0 0;font-size:.875rem;line-height:1.45;color:#B0145F;font-weight:600}
+.dsb-falha{margin:16px 0 0;font-size:.875rem;line-height:1.45;color:#3FBF78;font-weight:600}
 .dsb-falha:empty{display:none}
 .dsb-falha a{color:inherit}
 .dsb-sucesso .dsb-titulo{font-size:clamp(40px,6.2vw,92px)}
@@ -202,7 +203,91 @@ html.dsb-trava{overflow:hidden!important}
   .dsb-titulo{font-size:clamp(42px,13vw,64px)}
   .dsb-acoes .dsb-bt{width:100%;justify-content:center}
 }
-@media (prefers-reduced-motion:reduce){ .dsb *,.dsb *::before,.dsb *::after{transition:none!important;animation:none!important} }
+@media (prefers-reduced-motion:reduce){ .dsb *,.dsb *::before,.dsb *::after{transition:none!important;animation:none!important} }/* ---------- v120 · pele do site (27/11/2026): tela cheia escura, papel sobre tinta, fios finos, pílulas e a lista que engorda no hover ---------- */
+.dsb{--fio:rgb(243 240 234 / .18);--rosa:#70E59C;--rosa-claro:#A8F0C4;color:var(--papel)}
+.dsb-fundo{background:rgb(11 32 27 / .9);-webkit-backdrop-filter:blur(14px) saturate(.7);backdrop-filter:blur(14px) saturate(.7)}
+.dsb-caixa{width:min(960px,100vw);max-height:100vh;max-height:100svh;background:transparent;color:var(--papel);box-shadow:none;padding:clamp(24px,4vw,56px) clamp(20px,4vw,56px)}
+.dsb-barra{margin-bottom:clamp(28px,6vh,64px)}
+.dsb-volta,.dsb-x{font-size:.8125rem;letter-spacing:.02em;opacity:.78}
+.dsb-volta:hover,.dsb-x:hover{opacity:1}
+.dsb-x b{font-weight:200}
+.dsb-prog{gap:14px;font-size:.6875rem;letter-spacing:.12em}
+.dsb-prog .t{opacity:.6}
+.dsb-prog .q{gap:6px}
+.dsb-prog .q i{width:28px;height:2px;border:0;border-radius:2px;background:rgb(243 240 234 / .22)}
+.dsb-prog .q i::after{background:var(--papel)}
+.dsb-kicker{font-size:.6875rem;letter-spacing:.12em;opacity:.6}
+.dsb-titulo{color:var(--papel);letter-spacing:-.025em;line-height:.86}
+.dsb-sub{font-weight:500;opacity:.92}
+.dsb-instr{font-style:normal;opacity:.6}
+.dsb-pergunta{font-family:"General Sans","Helvetica Neue",Arial,sans-serif;font-weight:600;font-stretch:100%;font-variation-settings:normal;font-size:clamp(1.75rem,3.5vw,3.25rem);line-height:1.06;letter-spacing:-.022em;max-width:22ch}
+/* as duas trilhas: painéis de vidro escuro, fio fino, canto macio */
+.dsb-trilha{border:1px solid var(--fio);border-radius:22px;background:rgb(243 240 234 / .04);padding:clamp(20px,2.4vw,30px);transition:background .25s,border-color .25s,transform .45s cubic-bezier(.22,1,.36,1)}
+.dsb-trilha .emo{font-size:1.375rem;filter:grayscale(1);opacity:.85}
+.dsb-trilha small{font-size:.6875rem;letter-spacing:.12em;opacity:.6}
+.dsb-trilha span.d{opacity:.72}
+/* opções em lista: fio entre as linhas; quem está sob o cursor acende e engorda, como a lista de cases da home */
+.dsb-opcoes{gap:0;border-bottom:1px solid var(--fio)}
+.dsb-opcoes .dsb-op{border:0;border-top:1px solid var(--fio);padding:20px 52px 20px 2px;gap:18px;font-weight:450;font-size:clamp(1.0625rem,1.5vw,1.375rem);opacity:.66;
+  transition:opacity .3s ease,font-weight .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
+.dsb-op .n{font-family:inherit;font-weight:500;font-stretch:100%;font-variation-settings:normal;font-size:.6875rem;letter-spacing:.12em;opacity:.6;min-width:2.2ch;font-variant-numeric:tabular-nums}
+.dsb-op .ok{right:6px}
+.dsb-multi .dsb-op .ok{right:6px}
+/* faixas de investimento: pílulas de contorno */
+.dsb-selos .dsb-op{border:1px solid rgb(243 240 234 / .32);border-radius:999px;padding:12px 20px;font-weight:600;font-size:.9375rem;opacity:.9;transition:background .2s,border-color .2s,color .2s,transform .3s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+  .dsb-trilha:hover{background:rgb(243 240 234 / .09);color:var(--papel);border-color:rgb(243 240 234 / .42);transform:translateY(-2px);box-shadow:none}
+  .dsb-op:hover{background:transparent;color:var(--papel);border-color:var(--fio);transform:translateX(8px);box-shadow:none}
+  .dsb-opcoes .dsb-op:hover{opacity:1;font-weight:650}
+  .dsb-selos .dsb-op:hover{background:rgb(243 240 234 / .1);border-color:var(--papel);transform:translateY(-1px);opacity:1}
+}
+.dsb-op[aria-pressed="true"],.dsb-op[aria-pressed="true"]:hover{background:transparent;color:var(--papel);border-color:var(--fio)}
+.dsb-opcoes .dsb-op[aria-pressed="true"]{opacity:1;font-weight:650}
+.dsb-op[aria-pressed="true"] .ok path{stroke:var(--rosa-claro)}
+.dsb-selos .dsb-op[aria-pressed="true"],.dsb-selos .dsb-op[aria-pressed="true"]:hover{background:var(--papel);color:var(--tinta);border-color:var(--papel);opacity:1}
+.dsb .dsb-trilha:focus-visible,.dsb .dsb-op:focus-visible,.dsb .dsb-bt:focus-visible,.dsb .dsb-volta:focus-visible,.dsb .dsb-x:focus-visible,.dsb .dsb-sec:focus-visible{outline:2px solid var(--papel);outline-offset:3px}
+.dsb-opcoes .dsb-op:focus-visible{opacity:1}
+/* campos: linha fina que acende no foco */
+.dsb-campo label{font-size:.6875rem;letter-spacing:.12em;opacity:.6}
+.dsb-campo input,.dsb-campo textarea{color:var(--papel);border-bottom:1px solid rgb(243 240 234 / .4);caret-color:var(--rosa-claro)}
+.dsb-campo input::placeholder,.dsb-campo textarea::placeholder{color:var(--papel);opacity:.45}
+.dsb-campo input:focus,.dsb-campo textarea:focus{border-bottom-color:var(--papel);box-shadow:0 1px 0 0 var(--papel)}
+.dsb-campo [aria-invalid="true"]{border-bottom-color:var(--rosa-claro);box-shadow:0 1px 0 0 var(--rosa-claro)}
+.dsb-campo input:-webkit-autofill{-webkit-text-fill-color:var(--papel);transition:background-color 99999s}
+.dsb-dica{opacity:.6}
+.dsb-erro,.dsb-falha{color:#A8F0C4}
+.dsb-optin input{border:1px solid rgb(243 240 234 / .5);border-radius:5px}
+.dsb-optin input::after{border-left-color:var(--tinta);border-bottom-color:var(--tinta)}
+.dsb-optin input:checked{background:var(--papel);border-color:var(--papel)}
+.dsb-optin input:focus-visible{outline:2px solid var(--papel);outline-offset:3px}
+/* botões: a mesma pílula da navegação (papel, 700, rosa no hover) */
+.dsb-bt{font-size:.875rem;padding:14px 22px;border:0;background:var(--papel);color:var(--tinta)}
+.dsb-bt:hover{background:var(--rosa);color:#fff;transform:translateY(-1px)}
+.dsb-bt[aria-disabled="true"]{background:var(--papel);color:var(--tinta);opacity:.35}
+.dsb-sec{font-size:.875rem;border:1px solid rgb(243 240 234 / .35);color:var(--papel)}
+.dsb-sec:hover{background:rgb(243 240 234 / .1);border-color:var(--papel);transform:translateY(-1px)}
+.dsb-sucesso .ok-t{color:var(--rosa-claro)}
+.dsb-news .dsb-news-f button:hover{background:#70E59C;color:#fff;border-color:#70E59C}
+.dsb-news .dsb-news-f button:focus-visible{outline:2px solid currentColor}
+.dsb-news .dsb-news-f input:focus-visible{border-bottom-color:currentColor;box-shadow:0 1px 0 0 currentColor}
+/* navegação em posição fixa: a caixa ocupa a altura toda, a barra fica presa no topo e a pergunta começa sempre no mesmo ponto */
+.dsb{place-items:stretch center}
+.dsb-caixa{height:100vh;height:100svh;max-height:none;padding-top:0}
+.dsb-barra{position:sticky;top:0;z-index:3;margin:0 0 clamp(18px,5vh,56px);padding:clamp(20px,3.2vw,44px) 0 14px}
+.dsb-barra[hidden]~.dsb-palco{padding-top:clamp(24px,4vw,56px)}
+.dsb-palco{flex:1 0 auto}
+@media(max-width:700px){
+  .dsb-caixa{width:100%;padding:0 20px calc(22px + env(safe-area-inset-bottom,0px))}
+  .dsb-barra{margin:0 -20px 18px;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 14px;background:linear-gradient(rgb(11 32 27 / .96) 72%,rgb(11 32 27 / 0))}
+  .dsb-barra[hidden]~.dsb-palco{padding-top:16px}
+  .dsb-pergunta{font-size:clamp(1.625rem,7.4vw,2.25rem)}
+  .dsb-opcoes .dsb-op{padding:18px 44px 18px 2px}
+  .dsb-trilha{border-radius:18px}
+}
+@media (prefers-reduced-transparency:reduce){ .dsb-fundo{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(11 32 27 / .97)} }
+/* tema verde na trilha: fundo verde, destaque menta com texto escuro */
+.dsb{--rosa:#70E59C;--rosa-claro:#A8F0C4}
+.dsb .dsb-bt:hover,.dsb .dsb-trilha:hover .dsb-bt,.dsb-news .dsb-news-f button:hover{color:#102C26}
 `;
   function poeCSS(alvoHead, id, texto){ if(!alvoHead||alvoHead.querySelector('#'+id)) return; const s=document.createElement('style'); s.id=id; s.textContent=texto; alvoHead.appendChild(s); }
   poeCSS(document.head,'dsb-css',CSS);
@@ -286,7 +371,7 @@ html.dsb-trava{overflow:hidden!important}
           <p class="dsb-erro" id="${idA}e" role="alert"></p></div>`:'')+
         `<p class="dsb-dica contato" id="${idR}" data-entra>${problema?'Deixa pelo menos um: e-mail ou WhatsApp.':'Seu nome e pelo menos um contato: e-mail ou WhatsApp.'}</p>
         <div class="dsb-dupla">${cs.join('')}</div>
-        <label class="dsb-optin" data-entra><input type="checkbox" name="news"${S.news?' checked':''}><span>${esc(OPTIN)}</span></label>
+        ${DESOBVIAR.newsletter?`<label class="dsb-optin" data-entra><input type="checkbox" name="news"${S.news?' checked':''}><span>${esc(OPTIN)}</span></label>`:''}
         <p class="dsb-falha" role="alert"></p>
         <div class="dsb-acoes" data-entra><button type="submit" class="dsb-bt envia">${SETA}<span>${esc(p.cta)}</span></button></div>`;
     }
@@ -384,7 +469,7 @@ html.dsb-trava{overflow:hidden!important}
     tr.passos.forEach(p=>{ if(p.tipo==='final'){ if(S.trilha==='comercial') L.push(`Problema nº 1: ${S.r.desafio||''}`); return; }
       const v=S.r[p.chave]; L.push(`${p.titulo}: ${Array.isArray(v)?v.join(', '):(v||'')}`); });
     const c=S.contato; if(c.nome) L.push(`Nome/Pronomes: ${c.nome}`); if(c.email) L.push(`E-mail: ${c.email}`); if(c.whatsapp) L.push(`WhatsApp: ${c.whatsapp}`);
-    L.push(`Quero receber os ensaios: ${S.news?'sim':'não'}`); return L.join('\n'); }
+    if(DESOBVIAR.newsletter) L.push(`Quero receber os ensaios: ${S.news?'sim':'não'}`); return L.join('\n'); }
   function pacote(){ const tr=TRILHAS[S.trilha], respostas={};
     tr.passos.forEach(p=>{ if(p.tipo!=='final') respostas[p.chave]=S.r[p.chave]; }); if(S.trilha==='comercial') respostas.desafio=S.r.desafio||'';
     return {tipo:'triagem', trilha:S.trilha, trilha_nome:tr.nome, respostas, contato:{nome:S.contato.nome||'', email:S.contato.email||'', whatsapp:S.contato.whatsapp||''},
@@ -503,6 +588,7 @@ html.dsb-trava{overflow:hidden!important}
   }
   // raiz: o document da página do case (proxy do shadow root) ou o document do site; antes: onde entra
   function newsletter(d,origem,antes){
+    if(!DESOBVIAR.newsletter) return;
     try{ const fichas=d.querySelectorAll('.ficha'), alvo=antes||fichas[fichas.length-1];   // no case: a ficha técnica (sempre a última coisa)
       if(!alvo||!alvo.parentNode) return;
       if(alvo.parentNode.querySelector(':scope > .dsb-news')) return;
