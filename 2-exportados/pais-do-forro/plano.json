@@ -1,0 +1,5668 @@
+{
+ "palco-16x9": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/assinatura 2.psd",
+  "lado": 1920,
+  "W": 1920,
+  "H": 1080,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      3,
+      8
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      3,
+      2
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      3,
+      1
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      3,
+      0
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 2"
+    ]
+   },
+   {
+    "nome": "Sergipe é o País do Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Sergipe é o País do Forró"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "v1-boom": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Storyboard Vinheta 10” Motivo I_Tela 01.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      10
+     ],
+     [
+      13,
+      9
+     ],
+     [
+      13,
+      8
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      7
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "Estrela 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      6
+     ]
+    ],
+    "mn": [
+     "Estrela 2"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      5
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      4
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      3
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Bandeirinhas2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      2
+     ]
+    ],
+    "mn": [
+     "Bandeirinhas2"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      1
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      0
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "Boom",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      12
+     ]
+    ],
+    "mn": [
+     "Boom"
+    ]
+   },
+   {
+    "nome": "Vegetação copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      11
+     ]
+    ],
+    "mn": [
+     "Vegetação copy"
+    ]
+   },
+   {
+    "nome": "Vegetação",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      10
+     ]
+    ],
+    "mn": [
+     "Vegetação"
+    ]
+   },
+   {
+    "nome": "Zabumba_1",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      8
+     ]
+    ],
+    "mn": [
+     "Zabumba_1"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      3
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "Zabumba 2",
+    "tipo": "braco",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      1
+     ]
+    ],
+    "mn": [
+     "Zabumba 2"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "v1-pais": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Storyboard Vinheta 10” Motivo I_Tela 02.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      9
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      8,
+      7
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      6
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "Estrela 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      5
+     ]
+    ],
+    "mn": [
+     "Estrela 2"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      4
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      3
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      2
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      1
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      0
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "Quando o país do forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      7
+     ]
+    ],
+    "mn": [
+     "Quando o país do forró"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 2"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "v1-bemvindos": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Storyboard Vinheta 10” Motivo I_Tela 03.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      11
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      7,
+      9
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      8
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      6
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      5
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      4
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      3
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      2
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "Estandarte",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      1
+     ]
+    ],
+    "mn": [
+     "Estandarte"
+    ]
+   },
+   {
+    "nome": "Sergipe é o País do Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      0
+     ]
+    ],
+    "mn": [
+     "Sergipe é o País do Forró"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 2"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "v2-laia": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Storyboard Vinheta 10” Motivo II.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      17,
+      10
+     ],
+     [
+      17,
+      9
+     ],
+     [
+      17,
+      8
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      17,
+      5
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      17,
+      4
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      17,
+      3
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Bandeirinhas2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      17,
+      2
+     ]
+    ],
+    "mn": [
+     "Bandeirinhas2"
+    ]
+   },
+   {
+    "nome": "Chão copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      17,
+      1
+     ]
+    ],
+    "mn": [
+     "Chão copy"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      17,
+      0
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "laiá laiá",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      16
+     ]
+    ],
+    "mn": [
+     "laiá laiá"
+    ]
+   },
+   {
+    "nome": "Vegetação copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      15
+     ]
+    ],
+    "mn": [
+     "Vegetação copy"
+    ]
+   },
+   {
+    "nome": "Personagem 3",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      14
+     ]
+    ],
+    "mn": [
+     "Personagem 3"
+    ]
+   },
+   {
+    "nome": "Vegetação",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8
+     ]
+    ],
+    "mn": [
+     "Vegetação"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 2"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "v2-sinais": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Storyboard Vinheta 10” Motivo II_2.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      9
+     ],
+     [
+      13,
+      8
+     ],
+     [
+      13,
+      7
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      6
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "Estrela 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      5
+     ]
+    ],
+    "mn": [
+     "Estrela 2"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      4
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      3
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      2
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      1
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      0
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "Quando o país do forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      12
+     ]
+    ],
+    "mn": [
+     "Quando o país do forró"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 2"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "v2-segurar": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Storyboard Vinheta 10” Motivo II_3.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      9
+     ],
+     [
+      13,
+      8
+     ],
+     [
+      13,
+      7
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      6
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "Estrela 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      5
+     ]
+    ],
+    "mn": [
+     "Estrela 2"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      4
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      3
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      2
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      1
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      13,
+      0
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "Quando o país do forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      12
+     ]
+    ],
+    "mn": [
+     "Quando o país do forró"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 2"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "v2-estandarte": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Storyboard Vinheta 10” Motivo II_4.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      12,
+      11
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      12,
+      9
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      12,
+      8
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      12,
+      6
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      12,
+      5
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      12,
+      4
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      12,
+      3
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      12,
+      2
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "Estandarte",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      12,
+      1
+     ]
+    ],
+    "mn": [
+     "Estandarte"
+    ]
+   },
+   {
+    "nome": "Sergipe é o País do Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      12,
+      0
+     ]
+    ],
+    "mn": [
+     "Sergipe é o País do Forró"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 2"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "story-titulo": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/StoriesI.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      5
+     ],
+     [
+      15,
+      4
+     ],
+     [
+      15,
+      3
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      2
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Bandeirinhas2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      1
+     ]
+    ],
+    "mn": [
+     "Bandeirinhas2"
+    ]
+   },
+   {
+    "nome": "Bandeirinhas",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      0
+     ]
+    ],
+    "mn": [
+     "Bandeirinhas"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      14
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "o",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      12
+     ]
+    ],
+    "mn": [
+     "o"
+    ]
+   },
+   {
+    "nome": "Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      11
+     ]
+    ],
+    "mn": [
+     "Forró"
+    ]
+   },
+   {
+    "nome": "Personagem 2",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      10
+     ]
+    ],
+    "mn": [
+     "Personagem 2"
+    ]
+   },
+   {
+    "nome": "Pers_1",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      9
+     ]
+    ],
+    "mn": [
+     "Pers_1"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      6
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   },
+   {
+    "nome": "Logo_GOV_SE",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Logo_GOV_SE"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "story-estandarte": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Stories.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      6
+     ],
+     [
+      18,
+      5
+     ],
+     [
+      18,
+      4
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      3
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      2
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "estrelinhas",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      1
+     ]
+    ],
+    "mn": [
+     "estrelinhas"
+    ]
+   },
+   {
+    "nome": "Bandeirinhas",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      0
+     ]
+    ],
+    "mn": [
+     "Bandeirinhas"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      17
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "frase",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      15
+     ]
+    ],
+    "mn": [
+     "frase"
+    ]
+   },
+   {
+    "nome": "Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      14
+     ]
+    ],
+    "mn": [
+     "Forró"
+    ]
+   },
+   {
+    "nome": "Pers_1",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      13
+     ]
+    ],
+    "mn": [
+     "Pers_1"
+    ]
+   },
+   {
+    "nome": "Personagem 2",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      12
+     ]
+    ],
+    "mn": [
+     "Personagem 2"
+    ]
+   },
+   {
+    "nome": "Estandarte_sem faixa",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      11
+     ]
+    ],
+    "mn": [
+     "Estandarte_sem faixa"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      9,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      9,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      9,
+      0,
+      4
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      9,
+      0,
+      3
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "Faixa",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      9,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "Faixa"
+    ]
+   },
+   {
+    "nome": "assinatura",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      9,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "assinatura"
+    ]
+   },
+   {
+    "nome": "assinatura copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      9,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "assinatura copy"
+    ]
+   },
+   {
+    "nome": "Sergipe é o País do Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      7
+     ]
+    ],
+    "mn": [
+     "Sergipe é o País do Forró"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      6
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   },
+   {
+    "nome": "Logo_GOV_SE",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      0
+     ]
+    ],
+    "mn": [
+     "Logo_GOV_SE"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "ass-festa": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/assinatura 3.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      11
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      7,
+      9
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      8
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      6
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      5
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      4
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      3
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      2
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "Estandarte",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      1
+     ]
+    ],
+    "mn": [
+     "Estandarte"
+    ]
+   },
+   {
+    "nome": "Sergipe é o País do Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      0
+     ]
+    ],
+    "mn": [
+     "Sergipe é o País do Forró"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 2"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "ass-vem": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/assinatura vem.psd",
+  "lado": 1920,
+  "W": 2160,
+  "H": 3840,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      11
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      7,
+      9
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      8
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      6
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      5
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      4
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      3
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      2
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "Estandarte",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      1
+     ]
+    ],
+    "mn": [
+     "Estandarte"
+    ]
+   },
+   {
+    "nome": "Sergipe é o País do Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      0
+     ]
+    ],
+    "mn": [
+     "Sergipe é o País do Forró"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 2"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "wb-1": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/web banner_1.psb",
+  "lado": 1600,
+  "W": 2520,
+  "H": 632,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      6
+     ]
+    ],
+    "mn": [
+     "Background"
+    ]
+   },
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      5,
+      8
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      5,
+      5
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      5,
+      4
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Bandeirinhas2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      5,
+      3
+     ]
+    ],
+    "mn": [
+     "Bandeirinhas2"
+    ]
+   },
+   {
+    "nome": "Chão copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      5,
+      2
+     ]
+    ],
+    "mn": [
+     "Chão copy"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      5,
+      1
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Laiá 2",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      5,
+      0
+     ]
+    ],
+    "mn": [
+     "Laiá 2"
+    ]
+   },
+   {
+    "nome": "Personagem 3",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Personagem 3"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "laiá laiá",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      0
+     ]
+    ],
+    "mn": [
+     "laiá laiá"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "wb-2": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/web banner_2.psb",
+  "lado": 1600,
+  "W": 2520,
+  "H": 632,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      4,
+      1
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      4,
+      0
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "Quando o país do forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Quando o país do forró"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "wb-3": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/web banner_3.psb",
+  "lado": 1600,
+  "W": 2520,
+  "H": 632,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      4,
+      4
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "Estrela 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      4,
+      3
+     ]
+    ],
+    "mn": [
+     "Estrela 2"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      4,
+      2
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "sinais...",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "sinais..."
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "wb-4": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/web banner_4.psb",
+  "lado": 1600,
+  "W": 2520,
+  "H": 632,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      6
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      3
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "Estrela copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      2
+     ]
+    ],
+    "mn": [
+     "Estrela copy"
+    ]
+   },
+   {
+    "nome": "Ambiente",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      1
+     ]
+    ],
+    "mn": [
+     "Ambiente"
+    ]
+   },
+   {
+    "nome": "Chão",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      0
+     ]
+    ],
+    "mn": [
+     "Chão"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 2"
+    ]
+   },
+   {
+    "nome": "Shape 2 copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6
+     ]
+    ],
+    "mn": [
+     "Shape 2 copy 3"
+    ]
+   },
+   {
+    "nome": "Estandarte_sem faixa",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Estandarte_sem faixa"
+    ]
+   },
+   {
+    "nome": "Sergipe é o País do Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Sergipe é o País do Forró"
+    ]
+   },
+   {
+    "nome": "Faixa",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Faixa"
+    ]
+   },
+   {
+    "nome": "Logo_GOV_SE",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Logo_GOV_SE"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      1,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      1,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "backbus": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/backbus_sergipe é o paí do forró.psd",
+  "lado": 2800,
+  "W": 8386,
+  "H": 5728,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      17
+     ],
+     [
+      33,
+      16
+     ],
+     [
+      33,
+      15
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      14
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "Estrela 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      13
+     ]
+    ],
+    "mn": [
+     "Estrela 2"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      12
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      11
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Ambiente copy 6",
+    "tipo": "papel",
+    "bm": "multiply",
+    "m": [
+     [
+      33,
+      10
+     ]
+    ],
+    "mn": [
+     "Ambiente copy 6"
+    ]
+   },
+   {
+    "nome": "Ambiente copy 5",
+    "tipo": "papel",
+    "bm": "multiply",
+    "m": [
+     [
+      33,
+      9
+     ]
+    ],
+    "mn": [
+     "Ambiente copy 5"
+    ]
+   },
+   {
+    "nome": "Ambiente copy 4",
+    "tipo": "papel",
+    "bm": "multiply",
+    "m": [
+     [
+      33,
+      8
+     ]
+    ],
+    "mn": [
+     "Ambiente copy 4"
+    ]
+   },
+   {
+    "nome": "Ambiente copy 3",
+    "tipo": "papel",
+    "bm": "overlay",
+    "m": [
+     [
+      33,
+      7
+     ]
+    ],
+    "mn": [
+     "Ambiente copy 3"
+    ]
+   },
+   {
+    "nome": "Ambiente copy 7",
+    "tipo": "papel",
+    "bm": "multiply",
+    "m": [
+     [
+      33,
+      6
+     ]
+    ],
+    "mn": [
+     "Ambiente copy 7"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      5
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      4
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Ambiente",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      3
+     ]
+    ],
+    "mn": [
+     "Ambiente"
+    ]
+   },
+   {
+    "nome": "Chão",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      2
+     ]
+    ],
+    "mn": [
+     "Chão"
+    ]
+   },
+   {
+    "nome": "Bandeirinhas2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      1
+     ]
+    ],
+    "mn": [
+     "Bandeirinhas2"
+    ]
+   },
+   {
+    "nome": "Bandeirinhas",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      33,
+      0
+     ]
+    ],
+    "mn": [
+     "Bandeirinhas"
+    ]
+   },
+   {
+    "nome": "300 atrações",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      29
+     ]
+    ],
+    "mn": [
+     "300 atrações"
+    ]
+   },
+   {
+    "nome": "Zabumba_1",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      28
+     ]
+    ],
+    "mn": [
+     "Zabumba_1"
+    ]
+   },
+   {
+    "nome": "Estandarte",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      27
+     ]
+    ],
+    "mn": [
+     "Estandarte"
+    ]
+   },
+   {
+    "nome": "Sergipe é o País do Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      26
+     ]
+    ],
+    "mn": [
+     "Sergipe é o País do Forró"
+    ]
+   },
+   {
+    "nome": "Fogueira",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      25
+     ]
+    ],
+    "mn": [
+     "Fogueira"
+    ]
+   },
+   {
+    "nome": "Balão",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      24
+     ]
+    ],
+    "mn": [
+     "Balão"
+    ]
+   },
+   {
+    "nome": "Sanfoneiro",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      23
+     ]
+    ],
+    "mn": [
+     "Sanfoneiro"
+    ]
+   },
+   {
+    "nome": "Triângulo",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      22
+     ]
+    ],
+    "mn": [
+     "Triângulo"
+    ]
+   },
+   {
+    "nome": "Personagem 2",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      18
+     ]
+    ],
+    "mn": [
+     "Personagem 2"
+    ]
+   },
+   {
+    "nome": "60 dias de festa",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      14
+     ]
+    ],
+    "mn": [
+     "60 dias de festa"
+    ]
+   },
+   {
+    "nome": "Pers_1",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      13
+     ]
+    ],
+    "mn": [
+     "Pers_1"
+    ]
+   },
+   {
+    "nome": "Vegetação copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      12
+     ]
+    ],
+    "mn": [
+     "Vegetação copy"
+    ]
+   },
+   {
+    "nome": "Vegetação",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      11
+     ]
+    ],
+    "mn": [
+     "Vegetação"
+    ]
+   },
+   {
+    "nome": "Zabumba 2",
+    "tipo": "braco",
+    "bm": "normal",
+    "m": [
+     [
+      10
+     ]
+    ],
+    "mn": [
+     "Zabumba 2"
+    ]
+   },
+   {
+    "nome": "Shape 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 2"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      7
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      6
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "color_burn",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "mob": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/moburb_sergipe é o paí do forró.psd",
+  "lado": 2200,
+  "W": 4665,
+  "H": 7264,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      17
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      15,
+      15
+     ]
+    ],
+    "mn": [
+     "BG",
+     "Rectangle 1 copy 3",
+     "Levels 2 copy"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      12
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      11
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      10
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Estandarte",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      9
+     ]
+    ],
+    "mn": [
+     "Estandarte"
+    ]
+   },
+   {
+    "nome": "Sergipe é o País do Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      8
+     ]
+    ],
+    "mn": [
+     "Sergipe é o País do Forró"
+    ]
+   },
+   {
+    "nome": "Bandeirinhas2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      7
+     ]
+    ],
+    "mn": [
+     "Bandeirinhas2"
+    ]
+   },
+   {
+    "nome": "Sanfoneiro",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      6
+     ]
+    ],
+    "mn": [
+     "Sanfoneiro"
+    ]
+   },
+   {
+    "nome": "Zabumba_1",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      5
+     ]
+    ],
+    "mn": [
+     "Zabumba_1"
+    ]
+   },
+   {
+    "nome": "Zabumba 2",
+    "tipo": "braco",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      4
+     ]
+    ],
+    "mn": [
+     "Zabumba 2"
+    ]
+   },
+   {
+    "nome": "Triângulo",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      1
+     ]
+    ],
+    "mn": [
+     "Triângulo"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      0
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Balão",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      8
+     ]
+    ],
+    "mn": [
+     "Balão"
+    ]
+   },
+   {
+    "nome": "Layer 1",
+    "tipo": "papel",
+    "bm": "multiply",
+    "m": [
+     [
+      7,
+      2
+     ]
+    ],
+    "mn": [
+     "Layer 1"
+    ]
+   },
+   {
+    "nome": "Shape 1",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      1
+     ]
+    ],
+    "mn": [
+     "Shape 1"
+    ]
+   },
+   {
+    "nome": "moldura",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      7,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "color_burn",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "carrossel": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Post Feed Carrossel Emprego e Renda.psd",
+  "lado": 3240,
+  "W": 4320,
+  "H": 1350,
+  "u": [
+   {
+    "nome": "fundo",
+    "tipo": "fundo",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      18
+     ]
+    ],
+    "mn": [
+     "BG"
+    ]
+   },
+   {
+    "nome": "nuvem menor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      16
+     ]
+    ],
+    "mn": [
+     "nuvem menor"
+    ]
+   },
+   {
+    "nome": "nuvem maior",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      15
+     ]
+    ],
+    "mn": [
+     "nuvem maior"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      14
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      13
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      12
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      11
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy 2"
+    ]
+   },
+   {
+    "nome": "Vector Smart Object copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      10
+     ]
+    ],
+    "mn": [
+     "Vector Smart Object copy 2"
+    ]
+   },
+   {
+    "nome": "Estandarte_sem faixa",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      9
+     ]
+    ],
+    "mn": [
+     "Estandarte_sem faixa"
+    ]
+   },
+   {
+    "nome": "Estandarte_sem faixa copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      8
+     ]
+    ],
+    "mn": [
+     "Estandarte_sem faixa copy 2"
+    ]
+   },
+   {
+    "nome": "Estandarte_sem faixa copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      7
+     ]
+    ],
+    "mn": [
+     "Estandarte_sem faixa copy 3"
+    ]
+   },
+   {
+    "nome": "Brilhos",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      6
+     ]
+    ],
+    "mn": [
+     "Brilhos"
+    ]
+   },
+   {
+    "nome": "estrelinhas",
+    "tipo": "brilho",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      5
+     ]
+    ],
+    "mn": [
+     "estrelinhas"
+    ]
+   },
+   {
+    "nome": "Estrela",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      4
+     ]
+    ],
+    "mn": [
+     "Estrela"
+    ]
+   },
+   {
+    "nome": "Estrela copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      3
+     ]
+    ],
+    "mn": [
+     "Estrela copy"
+    ]
+   },
+   {
+    "nome": "Estrela copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      2
+     ]
+    ],
+    "mn": [
+     "Estrela copy 2"
+    ]
+   },
+   {
+    "nome": "Estrela copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      1
+     ]
+    ],
+    "mn": [
+     "Estrela copy 3"
+    ]
+   },
+   {
+    "nome": "Estrela 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      18,
+      0
+     ]
+    ],
+    "mn": [
+     "Estrela 2"
+    ]
+   },
+   {
+    "nome": "foto",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      17
+     ]
+    ],
+    "mn": [
+     "foto"
+    ]
+   },
+   {
+    "nome": "Rectangle 1",
+    "tipo": "papel",
+    "bm": "multiply",
+    "m": [
+     [
+      16
+     ]
+    ],
+    "mn": [
+     "Rectangle 1"
+    ]
+   },
+   {
+    "nome": "Estandarte",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      15
+     ]
+    ],
+    "mn": [
+     "Estandarte"
+    ]
+   },
+   {
+    "nome": "Sergipe é o País do Forró",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      14
+     ]
+    ],
+    "mn": [
+     "Sergipe é o País do Forró"
+    ]
+   },
+   {
+    "nome": "Titulo Tela 2",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      12
+     ]
+    ],
+    "mn": [
+     "Titulo Tela 2"
+    ]
+   },
+   {
+    "nome": "Titulo Tela 3",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      11
+     ]
+    ],
+    "mn": [
+     "Titulo Tela 3"
+    ]
+   },
+   {
+    "nome": "Titulo Tela 4",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      10
+     ]
+    ],
+    "mn": [
+     "Titulo Tela 4"
+    ]
+   },
+   {
+    "nome": "O Arraiá do Povo impulsiona a economia local, aumentando as ven",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      9
+     ]
+    ],
+    "mn": [
+     "O Arraiá do Povo impulsiona a economia local, aumentando as ven"
+    ]
+   },
+   {
+    "nome": "Nosso estado se transforma em um verdadeiro palco de alegria, o",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      8
+     ]
+    ],
+    "mn": [
+     "Nosso estado se transforma em um verdadeiro palco de alegria, o"
+    ]
+   },
+   {
+    "nome": "A nação que brilha mais que a noite, atrai turistas que chegam",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      7
+     ]
+    ],
+    "mn": [
+     "A nação que brilha mais que a noite, atrai turistas que chegam "
+    ]
+   },
+   {
+    "nome": "baixo",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      2
+     ]
+    ],
+    "mn": [
+     "baixo"
+    ]
+   },
+   {
+    "nome": "cima copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      1
+     ]
+    ],
+    "mn": [
+     "cima copy 2"
+    ]
+   },
+   {
+    "nome": "Fogueira",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      8
+     ]
+    ],
+    "mn": [
+     "Fogueira"
+    ]
+   },
+   {
+    "nome": "Vegetação copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      7
+     ]
+    ],
+    "mn": [
+     "Vegetação copy"
+    ]
+   },
+   {
+    "nome": "Vegetação",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      6
+     ]
+    ],
+    "mn": [
+     "Vegetação"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      5
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      4
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      3
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 3"
+    ]
+   },
+   {
+    "nome": "Balão",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      2
+     ]
+    ],
+    "mn": [
+     "Balão"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 3",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      1
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 3"
+    ]
+   },
+   {
+    "nome": "moldura_busdoor copy 2",
+    "tipo": "papel",
+    "bm": "normal",
+    "m": [
+     [
+      6,
+      0,
+      0
+     ]
+    ],
+    "mn": [
+     "moldura_busdoor copy 2"
+    ]
+   },
+   {
+    "nome": "Vinheta copy",
+    "tipo": "sobre",
+    "bm": "multiply",
+    "m": [
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "Vinheta copy"
+    ]
+   },
+   {
+    "nome": "Vinheta copy 2",
+    "tipo": "sobre",
+    "bm": "linear_burn",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "Vinheta copy 2"
+    ]
+   },
+   {
+    "nome": "Ruído",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      3
+     ]
+    ],
+    "mn": [
+     "Ruído"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Dense",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      2
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Dense"
+    ]
+   },
+   {
+    "nome": "Grainy Overlay 3 Light",
+    "tipo": "sobre",
+    "bm": "soft_light",
+    "m": [
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "Grainy Overlay 3 Light"
+    ]
+   }
+  ]
+ },
+ "pais-letra": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Laiá2.psb",
+  "lado": 1400,
+  "W": 1305,
+  "H": 722,
+  "u": [
+   {
+    "nome": "desenho-cru",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      4
+     ]
+    ],
+    "mn": [
+     "País Desenho"
+    ],
+    "esconde": [
+     [
+      3
+     ],
+     [
+      2
+     ],
+     [
+      1
+     ],
+     [
+      0
+     ]
+    ]
+   },
+   {
+    "nome": "volume",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      11
+     ],
+     [
+      10
+     ],
+     [
+      9
+     ],
+     [
+      8
+     ],
+     [
+      7
+     ],
+     [
+      5
+     ]
+    ],
+    "mn": [
+     "País_Sombra Maior",
+     "País_Sombra_Menor",
+     "País Volume"
+    ]
+   },
+   {
+    "nome": "desenho",
+    "tipo": "pintado",
+    "bm": "normal",
+    "m": [
+     [
+      4
+     ],
+     [
+      3
+     ],
+     [
+      2
+     ],
+     [
+      1
+     ]
+    ],
+    "mn": [
+     "País Desenho"
+    ]
+   }
+  ]
+ },
+ "boneco-danca": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Pers_2.psd",
+  "lado": 1400,
+  "W": 6000,
+  "H": 6000,
+  "u": [
+   {
+    "nome": "boneco-danca",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      0
+     ]
+    ],
+    "mn": [
+     "Personagem 2"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "boneco-laia": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/Personagem_3.psd",
+  "lado": 1400,
+  "W": 4000,
+  "H": 4000,
+  "u": [
+   {
+    "nome": "boneco-laia",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      0
+     ]
+    ],
+    "mn": [
+     "Personagem 3"
+    ]
+   }
+  ],
+  "semSombra": true
+ },
+ "elenco-mob": {
+  "arq": "/Volumes/HD Mane/cases/concorrências/gov se/psd/moburb_sergipe é o paí do forró.psd",
+  "lado": 2200,
+  "W": 4665,
+  "H": 7264,
+  "u": [
+   {
+    "nome": "Sanfoneiro",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      6
+     ]
+    ],
+    "mn": [
+     "Sanfoneiro"
+    ]
+   },
+   {
+    "nome": "Zabumba_1",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      5
+     ]
+    ],
+    "mn": [
+     "Zabumba_1"
+    ]
+   },
+   {
+    "nome": "Zabumba 2",
+    "tipo": "braco",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      4
+     ]
+    ],
+    "mn": [
+     "Zabumba 2"
+    ]
+   },
+   {
+    "nome": "Triângulo",
+    "tipo": "boneco",
+    "bm": "normal",
+    "m": [
+     [
+      15,
+      1
+     ]
+    ],
+    "mn": [
+     "Triângulo"
+    ]
+   }
+  ],
+  "semSombra": true,
+  "revela": true
+ }
+}

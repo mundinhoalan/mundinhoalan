@@ -1,0 +1,390 @@
+[
+ {
+  "arquivo": "gd-coworking/2021/livro/acrilico.webp",
+  "kb": 4,
+  "w": 778,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/livro/pagina-01.webp",
+  "kb": 4,
+  "w": 778,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/livro/pagina-02.webp",
+  "kb": 39,
+  "w": 778,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/livro/pagina-03.webp",
+  "kb": 40,
+  "w": 778,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/livro/pagina-04.webp",
+  "kb": 16,
+  "w": 778,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/livro/pagina-05.webp",
+  "kb": 41,
+  "w": 778,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/livro/pagina-06.webp",
+  "kb": 46,
+  "w": 778,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/livro/pagina-07.webp",
+  "kb": 28,
+  "w": 778,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/livro/pagina-08.webp",
+  "kb": 87,
+  "w": 778,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/livro/pagina-09.webp",
+  "kb": 11,
+  "w": 389,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/livro/pagina-10.webp",
+  "kb": 135,
+  "w": 778,
+  "h": 1100
+ },
+ {
+  "arquivo": "gd-coworking/2021/mockups/busdoor-1-1920.webp",
+  "kb": 101,
+  "w": 1920,
+  "h": 1091
+ },
+ {
+  "arquivo": "gd-coworking/2021/mockups/busdoor-2-1920.webp",
+  "kb": 114,
+  "w": 1920,
+  "h": 1091
+ },
+ {
+  "arquivo": "gd-coworking/2021/mockups/facebook-1920.webp",
+  "kb": 90,
+  "w": 1920,
+  "h": 1080
+ },
+ {
+  "arquivo": "gd-coworking/2021/mockups/livro-aberto-1920.webp",
+  "kb": 73,
+  "w": 1920,
+  "h": 1281
+ },
+ {
+  "arquivo": "gd-coworking/2021/mockups/livro-folheado-1920.webp",
+  "kb": 78,
+  "w": 1920,
+  "h": 1440
+ },
+ {
+  "arquivo": "gd-coworking/2021/mockups/site-topo-1920.webp",
+  "kb": 316,
+  "w": 1920,
+  "h": 1081
+ },
+ {
+  "arquivo": "gd-coworking/2021/muro-feed-atlas.webp",
+  "kb": 823,
+  "w": 2548,
+  "h": 3178
+ },
+ {
+  "arquivo": "gd-coworking/2021/muro-stories-atlas.webp",
+  "kb": 621,
+  "w": 2740,
+  "h": 2420
+ },
+ {
+  "arquivo": "gd-coworking/2021/site-inteiro-1280.webp",
+  "kb": 412,
+  "w": 1280,
+  "h": 3719
+ },
+ {
+  "arquivo": "gd-coworking/2021/videos/video-01-360.mp4",
+  "kb": 281
+ },
+ {
+  "arquivo": "gd-coworking/2021/videos/video-01-360.webm",
+  "kb": 423
+ },
+ {
+  "arquivo": "gd-coworking/2021/videos/video-02-360.mp4",
+  "kb": 319
+ },
+ {
+  "arquivo": "gd-coworking/2021/videos/video-02-360.webm",
+  "kb": 440
+ },
+ {
+  "arquivo": "gd-coworking/2021/videos/video-03-360.mp4",
+  "kb": 127
+ },
+ {
+  "arquivo": "gd-coworking/2021/videos/video-03-360.webm",
+  "kb": 190
+ },
+ {
+  "arquivo": "gd-coworking/2026/carrossel-D-juntos-painel-2400.webp",
+  "kb": 152,
+  "w": 2400,
+  "h": 1000
+ },
+ {
+  "arquivo": "gd-coworking/2026/carrossel-D-juntos-tela1-1080.webp",
+  "kb": 79,
+  "w": 1080,
+  "h": 1350
+ },
+ {
+  "arquivo": "gd-coworking/2026/carrossel-D-juntos-tela2-1080.webp",
+  "kb": 74,
+  "w": 1080,
+  "h": 1350
+ },
+ {
+  "arquivo": "gd-coworking/2026/carrossel-D-juntos-tela3-1080.webp",
+  "kb": 52,
+  "w": 1080,
+  "h": 1350
+ },
+ {
+  "arquivo": "gd-coworking/2026/feed-A-cafezinho-1080.webp",
+  "kb": 91,
+  "w": 1080,
+  "h": 1350
+ },
+ {
+  "arquivo": "gd-coworking/2026/feed-B-negocio-1080.webp",
+  "kb": 85,
+  "w": 1080,
+  "h": 1350
+ },
+ {
+  "arquivo": "gd-coworking/2026/quadrado-E-mesa-amarela-1080.webp",
+  "kb": 146,
+  "w": 1080,
+  "h": 1080
+ },
+ {
+  "arquivo": "gd-coworking/2026/story-C-networking-1080.webp",
+  "kb": 110,
+  "w": 1080,
+  "h": 1920
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-01-cafezinho-4x5-poster.webp",
+  "kb": 90
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-01-cafezinho-4x5.mp4",
+  "kb": 519
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-01-cafezinho-4x5.webm",
+  "kb": 813
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-02-negocio-4x5-poster.webp",
+  "kb": 82
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-02-negocio-4x5.mp4",
+  "kb": 334
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-02-negocio-4x5.webm",
+  "kb": 352
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-03-networking-9x16-poster.webp",
+  "kb": 102
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-03-networking-9x16.mp4",
+  "kb": 823
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-03-networking-9x16.webm",
+  "kb": 876
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-04-juntos-16x9-poster.webp",
+  "kb": 90
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-04-juntos-16x9.mp4",
+  "kb": 738
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-04-juntos-16x9.webm",
+  "kb": 527
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-05-mesa-amarela-1x1-poster.webp",
+  "kb": 147
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-05-mesa-amarela-1x1.mp4",
+  "kb": 635
+ },
+ {
+  "arquivo": "gd-coworking/cards/card-05-mesa-amarela-1x1.webm",
+  "kb": 830
+ },
+ {
+  "arquivo": "gd-coworking/cards/muro/card-01-cafezinho-4x5-360.mp4",
+  "kb": 68
+ },
+ {
+  "arquivo": "gd-coworking/cards/muro/card-01-cafezinho-4x5-360.webm",
+  "kb": 123
+ },
+ {
+  "arquivo": "gd-coworking/cards/muro/card-02-negocio-4x5-360.mp4",
+  "kb": 57
+ },
+ {
+  "arquivo": "gd-coworking/cards/muro/card-02-negocio-4x5-360.webm",
+  "kb": 75
+ },
+ {
+  "arquivo": "gd-coworking/cards/muro/card-03-networking-9x16-360.mp4",
+  "kb": 113
+ },
+ {
+  "arquivo": "gd-coworking/cards/muro/card-03-networking-9x16-360.webm",
+  "kb": 158
+ },
+ {
+  "arquivo": "gd-coworking/cards/muro/card-04-juntos-16x9-360.mp4",
+  "kb": 51
+ },
+ {
+  "arquivo": "gd-coworking/cards/muro/card-04-juntos-16x9-360.webm",
+  "kb": 58
+ },
+ {
+  "arquivo": "gd-coworking/cards/muro/card-05-mesa-amarela-1x1-360.mp4",
+  "kb": 82
+ },
+ {
+  "arquivo": "gd-coworking/cards/muro/card-05-mesa-amarela-1x1-360.webm",
+  "kb": 133
+ },
+ {
+  "arquivo": "gd-coworking/compara/2021-banco-1600.webp",
+  "kb": 159,
+  "w": 1600,
+  "h": 800
+ },
+ {
+  "arquivo": "gd-coworking/compara/2026-foto-nova-1600.webp",
+  "kb": 109,
+  "w": 1600,
+  "h": 800
+ },
+ {
+  "arquivo": "gd-coworking/fotos/mesa-amarela-1-1536.webp",
+  "kb": 172,
+  "w": 1536,
+  "h": 1024
+ },
+ {
+  "arquivo": "gd-coworking/fotos/mesa-amarela-2-1536.webp",
+  "kb": 173,
+  "w": 1536,
+  "h": 1024
+ },
+ {
+  "arquivo": "gd-coworking/fotos/mesa-amarela-3-1536.webp",
+  "kb": 170,
+  "w": 1536,
+  "h": 1024
+ },
+ {
+  "arquivo": "gd-coworking/fotos/mesa-amarela-4-1536.webp",
+  "kb": 171,
+  "w": 1536,
+  "h": 1024
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-a-quina-poster.webp",
+  "kb": 1
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-a-quina.mp4",
+  "kb": 35
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-a-quina.webm",
+  "kb": 37
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-adesivo-poster.webp",
+  "kb": 21
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-adesivo.mp4",
+  "kb": 407
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-adesivo.webm",
+  "kb": 608
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-carimbo-poster.webp",
+  "kb": 7
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-carimbo.mp4",
+  "kb": 29
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-carimbo.webm",
+  "kb": 28
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-convite-poster.webp",
+  "kb": 7
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-convite.mp4",
+  "kb": 29
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-convite.webm",
+  "kb": 25
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-grifo-poster.webp",
+  "kb": 12
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-grifo.mp4",
+  "kb": 20
+ },
+ {
+  "arquivo": "gd-coworking/vocabulario/vocabulario-o-grifo.webm",
+  "kb": 23
+ }
+]
