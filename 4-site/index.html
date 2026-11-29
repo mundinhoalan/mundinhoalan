@@ -1395,7 +1395,7 @@ return {quadro, tamanho:tamanhoAG, reinicia:()=>R3.reinicia(), descarta:descarta
           <p class="grande rv">Não tenho uma fórmula única de trabalho.</p>
           <p>Cada projeto pede uma coisa diferente.<br>E talvez seja justamente aí que comece a parte mais interessante.</p>
         </div>
-        <figure class="retrato" data-ipar><img src="recursos/emb/aa85e03d838645.avif" alt="Alan Goes, de braços cruzados, de regata branca sob luz magenta" draggable="false"><i class="holo" aria-hidden="true"></i><i class="holo gl" aria-hidden="true"></i></figure>
+        <figure class="retrato" data-ipar><img loading="lazy" decoding="async" src="recursos/emb/aa85e03d838645.avif" alt="Alan Goes, de braços cruzados, de regata branca sob luz magenta" draggable="false"><i class="holo" aria-hidden="true"></i><i class="holo gl" aria-hidden="true"></i></figure>
       </div>
     </section>
   </div>
@@ -1946,12 +1946,13 @@ function TRACO(r){ return r&&r.p?`<svg class="tr" viewBox="0 0 1000 ${Math.round
    vêm sob demanda (intenção: hover na lista ou num card) e, com a home parada, uma a uma em segundo plano. */
 const PAGINAS={}, CARREGANDO={};
 /* Atualizar este selo em cada publicação evita que o Safari reutilize um case antigo. */
-const REV_PAGINAS='20261129-0340';
+const REV_PAGINAS='20261129-1025';
 window.__pagina=(id,html)=>{
   if(id==='pais-do-forro'){
     html=html.replace('<style data-comum="base"></style>','<style data-comum="base"></style><style>.pl-expande figure[style*="--media-focus"]>img,.pl-expande figure[style*="--media-focus"]>video{object-position:var(--media-focus)!important}</style>');
     html=html.replace('<figure class="pl-quadro"><div class="pf-vaga" data-vaga="03-led-desembarque-aeroporto-aracaju"','<figure class="pl-quadro" style="--media-focus:65% 50%"><div class="pf-vaga" data-vaga="03-led-desembarque-aeroporto-aracaju"');
   }
+  if(matchMedia('(max-width:900px)').matches){ const ks=Object.keys(PAGINAS); while(ks.length>=2){ const k0=ks.shift(); if(k0!==id) delete PAGINAS[k0]; } }
   PAGINAS[id]=html;
 };
 function carregarPagina(id){
@@ -1959,7 +1960,7 @@ function carregarPagina(id){
   if(CARREGANDO[id]) return CARREGANDO[id];
   return CARREGANDO[id]=new Promise((ok,falha)=>{
     const s=document.createElement('script'); s.src='paginas/'+id+'.js'+(location.protocol==='file:'?'':'?v='+REV_PAGINAS); s.async=true;
-    s.onload=()=>PAGINAS[id]?ok(PAGINAS[id]):falha(new Error('página vazia: '+id));
+    s.onload=()=>{ delete CARREGANDO[id]; s.remove(); PAGINAS[id]?ok(PAGINAS[id]):falha(new Error('página vazia: '+id)); };
     s.onerror=()=>{ delete CARREGANDO[id]; s.remove(); falha(new Error('não carregou: paginas/'+id+'.js')); };
     document.head.appendChild(s);
   });
@@ -2037,11 +2038,15 @@ const SECOES=[
       const svgS=el.querySelector('.pal-salada'); if(!svgS) return;
       const cor=getComputedStyle(el).color.match(/\d+/g).slice(0,3).map(Number);
       let motor=null, tocou=false;
+      let preparando=false;
       const prepara=cb=>{ if(window.__SALADA) return cb();
         const sc=document.createElement('script'); sc.src='recursos/logo-salada.js'; sc.onload=cb; document.head.appendChild(sc); };
-      prepara(()=>{ if(!window.__criaSalada) return; motor=window.__criaSalada(svgS, window.__SALADA, {cor, mouse:false, linha:true, recorte:true, paraNoFim:true, prefixo:'ass'});
-        if(tocou && !document.documentElement.classList.contains('no-motion')) motor.toca(); });
-      const ioA=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting && !tocou){ tocou=true; ioA.unobserve(e.target);
+      const montaSalada=()=>{ if(preparando) return; preparando=true;
+        prepara(()=>{ if(!window.__criaSalada) return; motor=window.__criaSalada(svgS, window.__SALADA, {cor, mouse:false, linha:true, recorte:true, paraNoFim:true, prefixo:'ass'});
+          if(tocou && !document.documentElement.classList.contains('no-motion')) motor.toca(); }); };
+      const ioPre=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ ioPre.disconnect(); montaSalada(); } }),{rootMargin:'450px 0px'});
+      ioPre.observe(el);
+      const ioA=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting && !tocou){ tocou=true; ioA.unobserve(e.target); montaSalada();
           if(motor && !document.documentElement.classList.contains('no-motion')) motor.toca(); } }),{threshold:.3});
       ioA.observe(el); });
     scope.querySelectorAll('.an,.an-img,.an-li').forEach(el=>{ if(!el.classList.contains('in'))io.observe(el); });
@@ -2176,9 +2181,9 @@ const SECOES=[
   }
 
   // canvas transparente com o título (mesma tipografia do site), alinhado à esquerda
-  let canvasTit0=null;                             // um único canvas reaproveitado (subida imediata pro WebGL)
+  let canvasTit0=null;                             // um único canvas compartilhado (subida síncrona pro WebGL)
   function fazTitulo(p, s){
-    const mob=innerWidth<=900, W=mob?480:832, H=mob?270:468;
+    const mob=innerWidth<=900, W=mob?560:832, H=mob?315:468;
     const c=canvasTit0||(canvasTit0=document.createElement('canvas')); if(c.width!==W||c.height!==H){ c.width=W; c.height=H; }
     c.getContext('2d').clearRect(0,0,W,H);
     const x=c.getContext('2d');
@@ -2286,7 +2291,7 @@ const SECOES=[
   function capaReduzida(uri){
     const img=new Image(); img.src=uri;
     const pronto=img.decode?img.decode():new Promise((ok,er)=>{img.onload=ok;img.onerror=er;});
-    return pronto.then(()=>{ const lim=innerWidth<=900?512:1024, w=Math.min(lim,img.naturalWidth), h=Math.round(img.naturalHeight*w/img.naturalWidth);
+    return pronto.then(()=>{ const lim=innerWidth<=900?640:1024, w=Math.min(lim,img.naturalWidth), h=Math.round(img.naturalHeight*w/img.naturalWidth);
       const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); img.src=''; return c; });
   }
   function carregarImagens(){
@@ -2505,7 +2510,7 @@ const SECOES=[
     if(!gl)return;
     // teto de pixels = um painel 4K (3840x2160): o Mac em "parece 2560x1440" desenharia 5120x2880 e reduziria pra 4K de
     // qualquer jeito; em 1080p@2x e abaixo nada muda (v115)
-    dpr=Math.min(devicePixelRatio||1,igrid.clientWidth<=900?1.5:2,Math.sqrt(3840*2160/Math.max(1,igrid.clientWidth*igrid.clientHeight)));
+    dpr=Math.min(devicePixelRatio||1,igrid.clientWidth<=900?1.65:2,Math.sqrt(3840*2160/Math.max(1,igrid.clientWidth*igrid.clientHeight)));
     const W=Math.max(1,Math.round(igrid.clientWidth*dpr)), H=Math.max(1,Math.round(igrid.clientHeight*dpr));
     cvs.width=W; cvs.height=H;
     aspect=W/H;
@@ -2522,7 +2527,9 @@ const SECOES=[
     gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,fboTex,0);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   }
-  function hibernarGL(){ if(!gl) return; try{ cvs.width=1; cvs.height=1; gl.bindTexture(gl.TEXTURE_2D,fboTex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null); gl.finish(); }catch(e){} }
+  let glHibernado=false;
+  function hibernarGL(){ if(!gl||glHibernado) return; glHibernado=true; try{ const px=new Uint8Array([16,44,38,255]), pz=new Uint8Array([0,0,0,0]); cvs.width=1; cvs.height=1; gl.bindTexture(gl.TEXTURE_2D,fboTex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null); Object.keys(TEX_PROJ).forEach(k=>{ const tp=TEX_PROJ[k]; gl.bindTexture(gl.TEXTURE_2D,tp.tex); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,px); gl.bindTexture(gl.TEXTURE_2D,tp.texTit); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,pz); }); if(canvasTit0) canvasTit0.width=canvasTit0.height=0; gl.finish(); }catch(e){} }
+  function acordarGL(){ if(!gl||!glHibernado) return; glHibernado=false; try{ carregarImagens(); }catch(e){} }
 
 
   /* ---------- v78: título da home dentro da grelha, com profundidade ---------- */
@@ -2868,7 +2875,7 @@ const SECOES=[
   }
   // pré-carrega as páginas de case em segundo plano, uma por vez, com o navegador ocioso
   // (pula se o usuário pediu economia de dados)
-  /* revisao-v39: páginas carregam sob demanda (hover/foco/clique), sem empilhar os 12 cases na abertura */
+  /* revisao-v40: páginas carregam sob demanda (hover/foco/clique), sem acumular os 12 cases na abertura */
 
   /* ================= CORTINA ================= */
   // dir: 1 = pra frente (entra pela direita, sai pela esquerda) · -1 = pra trás (espelho, layout B dos riscos)
@@ -3136,6 +3143,7 @@ const SECOES=[
       if(antes) try{ antes(); }catch(e){}
       fecharPagina();
       const pgT=document.getElementById('todesPg'), ehT=anchorId==='todes', alvo=ehT?pgT:reader;
+      if(!ehT) iniciarSobre();
       home.style.display='none'; reader.style.display=ehT?'none':'block'; reader.setAttribute('aria-hidden',ehT?'true':'false');
       pgT.style.display=ehT?'block':'none'; pgT.setAttribute('aria-hidden',ehT?'false':'true');
       document.body.classList.remove('home-ativa'); if(raf){cancelAnimationFrame(raf);raf=null;} hibernarGL();
@@ -3196,6 +3204,9 @@ const SECOES=[
     const externos=[...doc.querySelectorAll('script[src]')].map(x=>x.getAttribute('src'));
     const inline=[...doc.querySelectorAll('script:not([src])')].map(x=>x.textContent);
     doc.querySelectorAll('script,link,style,title,meta').forEach(x=>x.remove());
+    const mobPg=matchMedia('(max-width:900px)').matches;
+    doc.body.querySelectorAll('img').forEach((im,ix)=>{ if(ix>0&&!im.closest('#hero,.hero')){ if(!im.hasAttribute('loading')) im.setAttribute('loading','lazy'); if(!im.hasAttribute('decoding')) im.setAttribute('decoding','async'); } });
+    doc.body.querySelectorAll('video[autoplay]').forEach(vd=>{ if(!vd.closest('#hero,.hero')){ vd.removeAttribute('autoplay'); vd.setAttribute('data-vauto','1'); vd.setAttribute('preload',mobPg?'none':'metadata'); } });
     if(doc.body.className) wrap.className+=' '+doc.body.className;
     [...doc.body.childNodes].forEach(nd=>wrap.appendChild(document.adoptNode(nd)));
     host.appendChild(sec);
@@ -3233,16 +3244,16 @@ const SECOES=[
     const cel=matchMedia('(max-width:900px)').matches;
     if(!pg.vio){
       if(!cel) pg.vpre=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const v=e.target;
-        if(v.preload==='metadata'||!v.preload){ v.preload='auto'; if(v.readyState===0&&(v.getAttribute('src')||v.querySelector('source'))) try{ v.load(); }catch(x){} }
-        pg.vpre.unobserve(v); }),{rootMargin:'600px 0px'});
+        if(v.preload==='metadata'||v.preload==='none'||!v.preload){ v.preload='auto'; if(v.readyState===0&&(v.getAttribute('src')||v.querySelector('source'))) try{ v.load(); }catch(x){} }
+        pg.vpre.unobserve(v); }),{rootMargin:'500px 0px'});
       pg.vio=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(!pg.ativo) return;
         const fig=v.closest&&v.closest('.pl-expande figure');
-        if(e.isIntersecting){ if(v.paused&&v.__vauto&&(!fig||fig.__v!==false)){ if(!cel&&v.preload!=='auto') v.preload='auto'; try{ const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{}); }catch(x){} } }
-        else if(!v.paused){ v.__vauto=true; try{ v.pause(); }catch(x){} } }),{rootMargin:cel?'60px 0px':'220px 0px'});
+        if(e.isIntersecting){ if(v.paused&&v.__vauto&&(!fig||fig.__v!==false)){ if(v.preload==='none') v.preload='metadata'; if(!cel&&v.preload!=='auto') v.preload='auto'; try{ const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{}); }catch(x){} } }
+        else if(!v.paused){ v.__vauto=true; try{ v.pause(); }catch(x){} } }),{rootMargin:cel?'60px 0px':'200px 0px'});
       pg.vmo=new MutationObserver(()=>liga());
       pg.vmo.observe(pg.root,{childList:true,subtree:true});
     }
-    const liga=()=>pg.root.querySelectorAll('video').forEach(v=>{ if(v.__vig||!(v.muted||v.hasAttribute('muted'))||!(v.loop||v.hasAttribute('autoplay'))) return;
+    const liga=()=>pg.root.querySelectorAll('video').forEach(v=>{ if(v.__vig||!(v.muted||v.hasAttribute('muted'))||!(v.loop||v.hasAttribute('autoplay')||v.hasAttribute('data-vauto'))) return;
       v.__vig=true; v.__vauto=true; v.muted=true; v.defaultMuted=true; v.playsInline=true;
       v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
       if(pg.vpre) pg.vpre.observe(v); pg.vio.observe(v); });
@@ -3253,7 +3264,7 @@ const SECOES=[
     pg.root.querySelectorAll('video').forEach(v=>{ try{ v.pause(); if(matchMedia('(max-width:900px)').matches){ const s=v.getAttribute('src'); if(s&&s.indexOf('blob:')!==0&&s.indexOf('data:')!==0){ v.__src=s; v.removeAttribute('src'); v.load(); } } }catch(e){} });
     if(pagAtiva===pg) pagAtiva=null;
     if(matchMedia('(max-width:900px)').matches){
-      setTimeout(()=>{ if(!pg.ativo&&montadas[pg.id]===pg){ try{ pg.vmo&&pg.vmo.disconnect(); pg.vio&&pg.vio.disconnect(); pg.vpre&&pg.vpre.disconnect(); pg.sec.remove(); }catch(e){} delete montadas[pg.id]; } },800);
+      setTimeout(()=>{ if(!pg.ativo&&montadas[pg.id]===pg){ try{ pg.vmo&&pg.vmo.disconnect(); pg.vio&&pg.vio.disconnect(); pg.vpre&&pg.vpre.disconnect(); pg.sec.remove(); }catch(e){} delete montadas[pg.id]; } },600);
     }
   }
   window.__caseDoc=()=>pagAtiva?pagAtiva.root:null;   // pros testes
@@ -3365,7 +3376,7 @@ const SECOES=[
     fecharPagina(); home.style.display=''; document.body.classList.add('home-ativa'); nav.classList.remove('in-reader');
     scrollTo(0,true);
     congelado=true; igrid.style.backgroundColor=`color-mix(in srgb, ${p.c1||'#0B201B'} 30%, #0B201B)`; igrid.classList.add('foco');
-    if(ok){ resize(); if(!raf) frame(); }
+    if(ok){ acordarGL(); resize(); if(!raf) frame(); }
     const ci=cardDoProjeto(k);
     if(ci<0){ voo.hidden=true; congelado=false; igrid.classList.remove('foco'); busy=false; return; }
     const c=cards[ci]; c.oculto=true; alvo.x=pos.x; alvo.y=pos.y;
@@ -3706,7 +3717,11 @@ const SECOES=[
         palco.style.setProperty('--ry',(mx*7).toFixed(2)+'deg'); palco.style.setProperty('--rx',(-my*6).toFixed(2)+'deg'); }
       raf=requestAnimationFrame(anda); };
   }
-  try{ retratoVivo(); rabiscarSite(); }catch(e){ console.warn('retrato/rabiscos',e); }
+  let __sobreIniciado=false;
+  function iniciarSobre(){ if(__sobreIniciado) return; __sobreIniciado=true; try{ retratoVivo(); }catch(e){ console.warn('retrato',e); }
+    const arq=['recursos/retrato-holo-dados.js','recursos/retrato-holo.js','recursos/retrato-colagem.js'];
+    const prox=i=>{ if(i>=arq.length) return; const sc=document.createElement('script'); sc.src=arq[i]; sc.onload=()=>prox(i+1); sc.onerror=()=>prox(i+1); document.head.appendChild(sc); }; prox(0); }
+  try{ rabiscarSite(); }catch(e){ console.warn('rabiscos',e); }
 
   /* ---------- tipografia padrão dentro das páginas de case ----------
      A frase curta que guia a narrativa (.short) vira o título pesado do site:
@@ -4038,7 +4053,7 @@ const SECOES=[
       reader.style.display='none'; window.__tdsFora&&window.__tdsFora(); reader.setAttribute('aria-hidden','true');
       fecharPagina();
       home.style.display='';
-      document.body.classList.add('home-ativa'); if(ok){resize(); if(!raf)frame();}
+      document.body.classList.add('home-ativa'); if(ok){acordarGL(); resize(); if(!raf)frame();}
       nav.classList.remove('in-reader');
       scrollTo(0,true); if(window.ScrollTrigger)ScrollTrigger.refresh();
     }, -1);
@@ -4470,10 +4485,15 @@ html.tem-selo .a11y-painel{max-height:calc(100vh - 96px - var(--selo-h));max-hei
      enquanto ela está fora, para a página não pular. No celular a margem é menor e os vídeos em loop também saem
      da memória quando ficam longe. */
   if(!('IntersectionObserver' in window)) return;
-  var CEL=matchMedia('(max-width:900px)').matches, MARGEM=CEL?'75% 0px':'180% 0px';
-  function soltaV(v){ if(v.__src!=null||v.closest('[data-leve="nao"]')) return; var s=v.getAttribute('src'); if(!s||s.indexOf('blob:')===0||s.indexOf('data:')===0) return;
-    try{ if(!v.paused){ v.__vauto=true; v.pause(); } }catch(e){} v.__src=s; v.removeAttribute('src'); try{ v.load(); }catch(e){} }
-  function voltaV(v){ if(v.__src==null) return; var s=v.__src; v.__src=null; v.src=s; try{ v.load(); }catch(e){} }
+  var CEL=matchMedia('(max-width:900px)').matches, MARGEM=CEL?'70% 0px':'150% 0px';
+  function soltaV(v){ if(v.__src!=null||v.__fontes!=null||v.closest('[data-leve="nao"]')) return;
+    var s=v.getAttribute('src');
+    if(s){ if(s.indexOf('blob:')===0||s.indexOf('data:')===0) return; try{ if(!v.paused){ v.__vauto=true; v.pause(); } }catch(e){} v.__src=s; v.removeAttribute('src'); try{ v.load(); }catch(e){} return; }
+    var ss=v.querySelectorAll('source[src]'); if(!ss.length) return;
+    var fs=[]; for(var i=0;i<ss.length;i++){ var u=ss[i].getAttribute('src'); if(!u||u.indexOf('blob:')===0||u.indexOf('data:')===0) return; fs.push([u,ss[i].getAttribute('type')||'']); }
+    try{ if(!v.paused){ v.__vauto=true; v.pause(); } }catch(e){} v.__fontes=fs; for(var j=0;j<ss.length;j++) ss[j].remove(); try{ v.load(); }catch(e){} }
+  function voltaV(v){ if(v.__src!=null){ var s=v.__src; v.__src=null; v.src=s; try{ v.load(); }catch(e){} return; }
+    if(v.__fontes!=null){ var fs=v.__fontes; v.__fontes=null; for(var i=0;i<fs.length;i++){ var sr=document.createElement('source'); sr.src=fs[i][0]; if(fs[i][1]) sr.type=fs[i][1]; v.appendChild(sr); } try{ v.load(); }catch(e){} } }
   var VAZIO='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
   function mede(im){ var w=im.offsetWidth,h=im.offsetHeight; if(w>1&&h>1){ im.__w=w; im.__h=h; } }
   function fora(im){ return im.hasAttribute('data-vid')||im.closest('.cn')||im.closest('[data-leve="nao"]'); }
