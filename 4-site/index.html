@@ -1899,7 +1899,7 @@ img,video,canvas,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout
    listas nas laterais, título no mesmo corpo do reader,
    e a faixa da base (ficha curta · contador · natureza).
    A nav e a meta da própria página saem de cena. */
-.pg-body > .nav, #hero > .meta, #hero > .hero-meta, .nome-row{display:none!important}
+.pg-body > .nav, .pg-body .cue, #hero > .meta, #hero > .hero-meta, .nome-row{display:none!important}
 #hero .title,#hero .hero-title{align-content:center!important;justify-content:center!important}
 #hero .title h1,#hero .hero-title h1{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
 #hero h1{font-size:clamp(34px,6vw,96px)!important;max-width:14ch;margin:0 auto;
@@ -1946,7 +1946,7 @@ function TRACO(r){ return r&&r.p?`<svg class="tr" viewBox="0 0 1000 ${Math.round
    vêm sob demanda (intenção: hover na lista ou num card) e, com a home parada, uma a uma em segundo plano. */
 const PAGINAS={}, CARREGANDO={};
 /* Atualizar este selo em cada publicação evita que o Safari reutilize um case antigo. */
-const REV_PAGINAS='20261129-1035';
+const REV_PAGINAS='20261129-1055';
 window.__pagina=(id,html)=>{
   if(id==='pais-do-forro'){
     html=html.replace('<style data-comum="base"></style>','<style data-comum="base"></style><style>.pl-expande figure[style*="--media-focus"]>img,.pl-expande figure[style*="--media-focus"]>video{object-position:var(--media-focus)!important}</style>');
@@ -3081,8 +3081,9 @@ const SECOES=[
       const caso=host.classList.contains('on'), home=document.body.classList.contains('home-ativa'), menuA=document.body.classList.contains('menu-aberto');
       const q=caso && !busy && scrollY<innerHeight*.6 && !menuA;
       // nos cases o topo nasce exatamente onde a seta lateral some
-      const qt=!home && scrollY>innerHeight*(caso?.6:1.1);
-      const troca = q!==on && qt!==topoOn && caso && !busy && !menuA;
+      const rb=document.body.classList.contains('rolando-baixo');
+      const qt=!home && !rb && scrollY>innerHeight*(caso?.6:1.1);
+      const troca = q!==on && qt!==topoOn && !rb && caso && !busy && !menuA;
       if(troca){ morfar(qt?1:-1); }
       if(q!==on){ on=q; lateral.classList.toggle('on',q); }
       if(qt!==topoOn){ topoOn=qt; topoBtn.classList.toggle('on',qt); }
@@ -4477,6 +4478,161 @@ html.tem-selo .a11y-painel{max-height:calc(100vh - 96px - var(--selo-h));max-hei
 })();
 </script>
 <!-- selo-netlify:fim -->
+<!-- ui-leitura:inicio -->
+<style data-nome="ui-leitura">
+/* ---------- modo imersivo de leitura (v42): ao rolar para baixo, limpa toda a interface sobre o conteúdo
+   (#nav, #navpill, #topo, #lateral, .a11y-raiz) deixando APENAS a logo (#navIlu + #navMarca) no canto superior esquerdo.
+   Basta voltar a rolar para cima (ou focar via teclado) para os controles reaparecerem com continuidade espacial. ---------- */
+#nav,#navpill,#topo,.a11y-raiz{will-change:transform,opacity}
+body.pronto.rolando-baixo:not(.home-ativa):not(.menu-aberto) #nav,
+body.pronto.rolando-baixo:not(.home-ativa):not(.menu-aberto) #navpill{
+  opacity:0!important;transform:translate3d(0,-18px,0)!important;pointer-events:none!important;
+  transition:opacity .28s cubic-bezier(.4,0,.2,1),transform .34s cubic-bezier(.4,0,.2,1)!important}
+body.pronto.rolando-baixo:not(.home-ativa):not(.menu-aberto) #lateral,
+body.pronto.rolando-baixo:not(.home-ativa):not(.menu-aberto) #topo{
+  opacity:0!important;transform:translate3d(-18px,0,0) scale(.9)!important;pointer-events:none!important;
+  transition:opacity .26s cubic-bezier(.4,0,.2,1),transform .32s cubic-bezier(.4,0,.2,1)!important}
+body.pronto.rolando-baixo:not(.home-ativa):not(.menu-aberto) #morfSvg{opacity:0!important}
+html:not(.dsb-trava) body.pronto.rolando-baixo:not(.home-ativa):not(.menu-aberto) .a11y-raiz:not(:has(.a11y-botao[aria-expanded="true"])){
+  opacity:0!important;transform:translate3d(0,18px,0)!important;pointer-events:none!important;
+  transition:opacity .28s cubic-bezier(.4,0,.2,1),transform .34s cubic-bezier(.4,0,.2,1),bottom .5s cubic-bezier(.16,1,.3,1)!important}
+.a11y-raiz{transition:opacity .36s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1),bottom .5s cubic-bezier(.16,1,.3,1)}
+
+/* ---------- dica discreta de continuidade de rolagem (#dicaRolar):
+   surge após 3s com a tela parada (enquanto houver conteúdo abaixo) e some imediatamente ao rolar.
+   Desenhada na mesma linguagem de traço (trim path + mix-blend-mode:difference) de #topo e #lateral. ---------- */
+#dicaRolar{position:fixed;left:50%;bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 10px));z-index:59;
+  width:44px;height:44px;margin-left:-22px;padding:0;border:0;background:none;cursor:pointer;
+  display:grid;place-items:center;color:#f2ece7;mix-blend-mode:difference;
+  opacity:0;transform:translate3d(0,8px,0);pointer-events:none;
+  transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
+#dicaRolar.on{opacity:.78;transform:translate3d(0,0,0);pointer-events:auto}
+#dicaRolar.saindo{opacity:0;transform:translate3d(0,6px,0);pointer-events:none;
+  transition:opacity .18s cubic-bezier(.4,0,1,1),transform .18s cubic-bezier(.4,0,1,1)}
+#dicaRolar:hover{opacity:1}
+#dicaRolar:active{transform:translate3d(0,2px,0) scale(.92)}
+#dicaRolar svg{width:22px;height:26px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#dicaRolar .dr-haste,#dicaRolar .dr-asa{stroke-dasharray:1 1;stroke-dashoffset:0}
+#dicaRolar.on .dr-g{animation:drRespiro 2.4s cubic-bezier(.22,1,.36,1) infinite}
+#dicaRolar.on .dr-haste{animation:drHaste 2.4s cubic-bezier(.4,0,.2,1) infinite}
+#dicaRolar.on .dr-asa{animation:drAsa 2.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes drHaste{
+  0%{stroke-dashoffset:1;opacity:0}
+  10%{opacity:1}
+  38%,70%{stroke-dashoffset:0;opacity:1}
+  92%,100%{stroke-dashoffset:-1;opacity:0}
+}
+@keyframes drAsa{
+  0%,20%{stroke-dashoffset:1;opacity:0}
+  44%,70%{stroke-dashoffset:0;opacity:1}
+  88%,100%{stroke-dashoffset:1;opacity:0}
+}
+@keyframes drRespiro{
+  0%,18%{transform:translate3d(0,-3px,0)}
+  46%,72%{transform:translate3d(0,2.5px,0)}
+  94%,100%{transform:translate3d(0,5px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.pronto.rolando-baixo #nav,body.pronto.rolando-baixo #navpill,body.pronto.rolando-baixo #topo,
+  body.pronto.rolando-baixo #lateral,body.pronto.rolando-baixo .a11y-raiz,#dicaRolar{transition:opacity .15s linear!important;transform:none!important}
+  #dicaRolar.on .dr-g,#dicaRolar.on .dr-haste,#dicaRolar.on .dr-asa{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}
+}
+html.a11y-parado #dicaRolar.on .dr-g,html.a11y-parado #dicaRolar.on .dr-haste,html.a11y-parado #dicaRolar.on .dr-asa{
+  animation:none!important;stroke-dashoffset:0!important;opacity:1!important}
+</style>
+<button id="dicaRolar" type="button" tabindex="-1" aria-label="continuar rolando">
+  <svg viewBox="0 0 24 28" aria-hidden="true">
+    <g class="dr-g">
+      <path class="dr-haste" pathLength="1" d="M12 4V22"/>
+      <path class="dr-asa" pathLength="1" d="M6.5 16.5L12 22"/>
+      <path class="dr-asa" pathLength="1" d="M17.5 16.5L12 22"/>
+    </g>
+  </svg>
+</button>
+<script>
+(function(){
+  const B=document.body, R=document.documentElement, dica=document.getElementById('dicaRolar');
+  if(!B||!dica) return;
+  let ultY=window.scrollY||0, acumB=0, acumC=0, tParado=0, dicaOn=false;
+  const TEMPO_PARADO=3000;
+
+  function pagRolavel(){
+    if(!B.classList.contains('pronto')||B.classList.contains('home-ativa')||B.classList.contains('menu-aberto')||R.classList.contains('dsb-trava')) return false;
+    const peca=document.getElementById('peca');
+    if(peca&&getComputedStyle(peca).display!=='none') return false;
+    return true;
+  }
+  function faltaRolar(){
+    const H=Math.max(R.scrollHeight||0, B.scrollHeight||0);
+    return (H - window.innerHeight - (window.scrollY||0)) > 110;
+  }
+  function escondeDica(rapido){
+    clearTimeout(tParado); tParado=0;
+    if(!dicaOn) return;
+    dicaOn=false;
+    if(rapido){ dica.classList.add('saindo'); setTimeout(()=>dica.classList.remove('saindo'),200); }
+    dica.classList.remove('on');
+  }
+  function agendaDica(){
+    clearTimeout(tParado); tParado=0;
+    if(!pagRolavel()) return;
+    tParado=setTimeout(()=>{
+      tParado=0;
+      if(pagRolavel()&&faltaRolar()){ dica.classList.remove('saindo'); dica.classList.add('on'); dicaOn=true; }
+    }, TEMPO_PARADO);
+  }
+  function mostraChrome(){
+    acumB=0; acumC=0;
+    if(B.classList.contains('rolando-baixo')) B.classList.remove('rolando-baixo');
+  }
+
+  addEventListener('scroll', ()=>{
+    const y=Math.max(0, window.scrollY||0);
+    const H=Math.max(R.scrollHeight||0, B.scrollHeight||0), maxY=Math.max(0, H - window.innerHeight);
+    if(!pagRolavel()){ ultY=y; mostraChrome(); escondeDica(false); return; }
+    // ignora bounce elástico no topo e no fundo do Safari/iOS
+    if(y<=48){ ultY=y; mostraChrome(); escondeDica(false); agendaDica(); return; }
+    if(y>=maxY-4){ ultY=Math.min(y,maxY); escondeDica(true); return; }
+    const dy=y-ultY; ultY=y;
+    if(Math.abs(dy)<0.5) return;
+    if(dy>0){
+      acumB+=dy; acumC=0;
+      if(dy>1.5 || acumB>6) escondeDica(true);
+      if(acumB>18 && y>56 && !B.classList.contains('rolando-baixo')) B.classList.add('rolando-baixo');
+    } else {
+      acumC+=(-dy); acumB=0;
+      if(acumC>10 && B.classList.contains('rolando-baixo')) B.classList.remove('rolando-baixo');
+      if(acumC>14) escondeDica(false);
+    }
+    agendaDica();
+  }, {passive:true});
+
+  // ao abrir case, seção, menu ou redimensionar, reavalia o estado e reinicia o relógio de 3s
+  new MutationObserver(()=>{
+    if(!pagRolavel()){ mostraChrome(); escondeDica(false); }
+    else { if((window.scrollY||0)<=48) mostraChrome(); escondeDica(false); agendaDica(); }
+  }).observe(B, {attributes:true, attributeFilter:['class']});
+  addEventListener('resize', ()=>{ if(!faltaRolar()) escondeDica(false); else if(!dicaOn&&!tParado) agendaDica(); }, {passive:true});
+
+  // WCAG 2.4.11 (Focus Not Obscured): se o teclado focar qualquer controle recolhido, revela imediatamente
+  addEventListener('focusin', e=>{
+    const t=e.target;
+    if(t&&t.closest&&t.closest('#nav,#navpill,#topo,#lateral,.a11y-raiz')) mostraChrome();
+  });
+
+  // clique opcional na setinha avança suavemente ~68% da tela
+  dica.addEventListener('click', ()=>{
+    escondeDica(true);
+    const passo=Math.round(window.innerHeight*0.68);
+    const redu=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({top:passo, behavior:redu?'auto':'smooth'});
+  });
+
+  if(document.readyState==='complete') agendaDica();
+  else addEventListener('load', agendaDica, {once:true});
+})();
+</script>
+<!-- ui-leitura:fim -->
 <!-- leve-site:inicio -->
 <script>
 (function(){
