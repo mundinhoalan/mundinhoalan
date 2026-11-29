@@ -1,27 +1,23 @@
-/* retrato holográfico 3D (v116) · a foto do sobre vira uma figurinha holográfica de vinil, com profundidade
+/* retrato holográfico 3D (v43) · a foto do sobre vira uma figurinha holográfica de vinil, com profundidade calibrada
    O retrato já é feito em planos (retratoVivo, no index): fundo da foto → rabiscos de trás → o Alan recortado →
    rabiscos da frente → brincadeiras nos olhos, num cartão que inclina com o mouse e respira sozinho. Aqui entram dois
    canvas WebGL nesses mesmos lugares, e os dois leem a mesma inclinação que move o cartão e os rabiscos:
-   - FUNDO (no lugar do .holo, embaixo dos rabiscos de trás): o vinil da v114, glitter de triângulos irregulares com
+   - FUNDO (no lugar do .holo, embaixo dos rabiscos de trás): o vinil holográfico, glitter de triângulos irregulares com
      arco-íris só como cor, sobre uma placa do fundo já sem o Alan (o que aparece atrás dele quando ele se desloca).
-   - EU (no lugar do img.recorte): o recorte do Alan com profundidade de verdade. O mapa (Depth Anything v2, gerado em
-     _ferramentas-exportacao/retrato-holo/gera.py → recursos/retrato-holo-dados.js) desloca cada ponto conforme a
-     distância (o alto da cabeça mais que os pés) e dá o relevo: foil holográfico limpo, sem glitter, que aparece mais
-     nas partes claras (como foil sob tinta branca de figurinha), brilho de laminado e um fio de arco-íris na borda.
-   - nos dois: casca de laranja do laminado (textura tátil que só aparece no brilho) e uma faixa de reflexo.
-   No celular o giroscópio entra na mesma inclinação (no iPhone, o primeiro toque na foto pede a permissão).
-   Desenha só quando a inclinação muda (a ~30 quadros quando ela anda devagar); fora da tela, nada. Com "reduzir
-   movimento": sem paralaxe e sem giroscópio. Sem WebGL ou sem os dados, fica tudo como na v115 (CSS + recorte).
-   Quem mais anda junto com o Alan (as brincadeiras nos olhos, a colagem) lê window.__retrato3d.desl(d). */
+   - EU (no lugar do img.recorte): o recorte do Alan com paralaxe 3D coerente com o giro do cartão (`rotateY/rotateX`):
+     quem está à frente do plano de foco (`d > foco`) avança no mesmo sentido das camadas frontais (`.rb.dentro`,
+     `.rb.frente`), enquanto o fundo (`d = 0`) recua junto com `.rb.fundo` e `.rb.atras`. O deslocamento geométrico lê
+     um campo largo e macio (`profDesl`) para a cabeça se mover inteira como volume sólido sem distorcer as feições,
+     enquanto o relevo fino (`prof`) alimenta as normais do foil holográfico e o brilho de laminado.
+   No celular o giroscópio entra na mesma inclinação (no iPhone, o primeiro toque na foto pede a permissão). */
 (function(){
   const fig=document.querySelector('#reader .retrato'); if(!fig) return;
   const camada=fig.querySelector('.holo'), dados=window.__retratoHolo;
   const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches, toque=matchMedia('(pointer: coarse)').matches;
-  // ajuste fino
-  //  flocos: triângulos na altura da foto (mais = menores) · cor: arco-íris do fundo (0,15 discreto · 0,24 marcado)
-  //  corAlan: foil no Alan · par: paralaxe (fração da largura da foto) · foco: profundidade que fica parada
-  //  (0 = fundo, 1 = alto da cabeça) · relevo: quanto o mapa vira normal · brilho: laminado · tatil: casca de laranja
-  const AJUSTE={flocos:150, cor:.24, corAlan:.3, par:.04, foco:.36, relevo:5., brilho:.5, tatil:.35};
+  // ajuste fino calibrado (v43):
+  //  foco=.50 ancora o peito no plano da figurinha; cabeça/rosto (~.88) avançam suaves à frente (+0.38·par) e o fundo (0)
+  //  recua atrás (-0.50·par), preservando 100% da ilusão estereoscópica sem puxar o rosto para o lado oposto ao tilt.
+  const AJUSTE={flocos:150, cor:.24, corAlan:.28, par:.026, foco:.50, relevo:4.6, brilho:.48, tatil:.34};
   const OLHOS=[[310/800,431/1066],[423/800,398/1066]];          // os mesmos pontos das brincadeiras nos olhos
 
   // reserva em CSS: o brilho do .holo segue o ponteiro pelas variáveis da figura (vale até o WebGL subir)
@@ -40,24 +36,31 @@ float ru(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h12(i
 vec3 arco(float x){return .5+.5*cos(6.2831853*(x+vec3(0.,.33,.67)));}
 vec3 croma(vec3 c){return c-dot(c,vec3(.299,.587,.114));}
 float prof(vec2 u){return texture2D(uProf,u).r;}
-vec2 desl(float d){return uIncl*(uFoco-d)*uPar*vec2(1.,.75);}      // quem está perto anda contra a inclinação
-vec2 noAlan(vec2 iu){vec2 s=iu;for(int i=0;i<3;i++)s=iu-desl(prof(s));return s;}   // ponto da foto que cai aqui
-vec2 casca(){vec2 pc=vec2(v.x*uAsp,v.y)*230.;return (vec2(ru(pc),ru(pc+19.7))-.5)*uTatil;}   // laminado tátil
-vec3 reflexo(vec3 c,vec2 k){float fx=dot(v,vec2(.62,.78))-.55+uIncl.x*.55+uIncl.y*.4+(k.x+k.y)*.06;
+// campo de profundidade amortecido em raio largo: move a cabeça como escultura rígida, sem esticar olhos/bochechas
+float profDesl(vec2 u){
+  const vec2 r1=vec2(.022,.017), r2=vec2(.044,.034);
+  return prof(u)*.28
+    +(prof(u+vec2(r1.x,0.))+prof(u-vec2(r1.x,0.))+prof(u+vec2(0.,r1.y))+prof(u-vec2(0.,r1.y)))*.12
+    +(prof(u+r2)+prof(u-r2)+prof(u+vec2(r2.x,-r2.y))+prof(u+vec2(-r2.x,r2.y)))*.06;
+}
+// coerente com rotateY(+mx·7deg) rotateX(-my·6deg): quem está perto (d > uFoco) avança junto com o plano frontal (+uIncl)
+vec2 desl(float d){return uIncl*(d-uFoco)*uPar*vec2(1.,.75);}
+vec2 noAlan(vec2 iu){vec2 s=iu;for(int i=0;i<3;i++)s=iu-desl(profDesl(s));return s;}
+vec2 casca(){vec2 pc=vec2(v.x*uAsp,v.y)*230.;return (vec2(ru(pc),ru(pc+19.7))-.5)*uTatil;}
+vec3 reflexo(vec3 c,vec2 k){float fx=dot(v,vec2(.62,.78))-.55-uIncl.x*.48-uIncl.y*.36+(k.x+k.y)*.06;
   float f=exp(-fx*fx*22.)*(.01+.05*min(1.,length(uIncl)));return 1.-(1.-clamp(c,0.,1.))*(1.-vec3(f));}
 `;
   const FS_FUNDO=COMUM+`
 uniform sampler2D uPlaca,uMasc;
 uniform float uFlocos,uCor;
 const float F=.3660254,G=.2113249;
-vec2 vert(vec2 c){return c-(c.x+c.y)*G+(h22(c)-.5)*.42;}          // vértice da rede, desentortado e deslocado ao acaso
+vec2 vert(vec2 c){return c-(c.x+c.y)*G+(h22(c)-.5)*.42;}
 float ar(vec2 a,vec2 b,vec2 p){return (b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);}
 void main(){
   vec2 iu=(v-uCapa.xy)/uCapa.zw, sF=iu-desl(0.);
   vec3 base=texture2D(uPlaca,sF).rgb;
-  // atrás do Alan (o canvas dele cobre): não gasta o glitter
   if(texture2D(uMasc,noAlan(iu)).a<.003){gl_FragColor=vec4(base,1.);return;}
-  vec2 vf=v+(sF-iu)*uCapa.zw;                                      // o glitter anda junto com o plano do fundo
+  vec2 vf=v+(sF-iu)*uCapa.zw;
   vec2 p=vec2(vf.x*uAsp,vf.y)*uFlocos, s=floor(p+(p.x+p.y)*F), id=s*2.; float borda=1.;
   for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
     vec2 c=s+vec2(i,j), a=vert(c), b=vert(c+1.);
@@ -73,45 +76,40 @@ void main(){
   }
   vec2 r=h22(id); float r3=h12(id+7.31);
   vec2 incl=(r-.5)*1.25;
-  vec3 n=normalize(vec3(incl,1.)), L=normalize(vec3(uLuz*.9+vec2(-.25,.3),1.)), H=normalize(L+vec3(0,0,1));
+  vec3 n=normalize(vec3(incl,1.)), L=normalize(vec3(-uLuz*.85+vec2(-.25,.3),1.)), H=normalize(L+vec3(0,0,1));
   float tw=TWINKLE;
-  float esp=pow(max(dot(n,H),0.),22.)*tw;                           // o floco que encara a luz acende
-  float fase=dot(vf,vec2(1.1,-.75))*1.7+dot(uLuz,vec2(1.1,.8))*.9+dot(incl,vec2(.6,.4))*.5;
+  float esp=pow(max(dot(n,H),0.),22.)*tw;
+  float fase=dot(vf,vec2(1.1,-.75))*1.7-dot(uLuz,vec2(1.05,.75))*.9+dot(incl,vec2(.6,.4))*.5;
   vec3 fc=arco(fase+(r.x-.5)*.12);
   float cara=smoothstep(.6,1.,dot(n,H));
-  vec3 col=base+croma(fc)*(uCor+.12*cara);                          // arco-íris só como cor: a luz do fundo fica
+  vec3 col=base+croma(fc)*(uCor+.12*cara);
   col*=1.+(r3-.5)*.22;
-  col=1.-(1.-clamp(col,0.,1.))*(1.-mix(vec3(1.),fc,.55)*.9*esp);   // brilho do floco em tela (nunca estoura)
-  col*=1.-.07*(1.-smoothstep(.0,.06,borda));                        // fresta leve entre os triângulos
+  col=1.-(1.-clamp(col,0.,1.))*(1.-mix(vec3(1.),fc,.55)*.9*esp);
+  col*=1.-.07*(1.-smoothstep(.0,.06,borda));
   gl_FragColor=vec4(reflexo(col,casca()),1.);
 }`;
   const FS_EU=COMUM+`
-uniform sampler2D uEu;   // o recorte do Alan (cor + alfa)
+uniform sampler2D uEu;
 uniform vec2 uTexel;
 uniform float uCorAlan,uRelevo,uBrilho;
 void main(){
   vec2 iu=(v-uCapa.xy)/uCapa.zw, sA=noAlan(iu);
   vec4 eu=texture2D(uEu,sA);
   if(eu.a<.004){gl_FragColor=vec4(0.);return;}
-  // relevo tirado da profundidade: o fino (base de 1,25 texel, sem degrau de 8 bits) dá o brilho; o largo (6 texels)
-  // dá a forma do corpo, que é o que guia o foil (assim o arco-íris corre em faixas limpas, sem manchar o rosto)
-  vec2 t=uTexel*1.25, T=uTexel*6., k=casca();
+  vec2 t=uTexel*1.35, T=uTexel*6.5, k=casca();
   float gx=prof(sA+vec2(t.x,0.))-prof(sA-vec2(t.x,0.)), gy=prof(sA+vec2(0.,t.y))-prof(sA-vec2(0.,t.y));
   float Gx=prof(sA+vec2(T.x,0.))-prof(sA-vec2(T.x,0.)), Gy=prof(sA+vec2(0.,T.y))-prof(sA-vec2(0.,T.y));
   vec3 N=normalize(vec3(-gx*uRelevo,-gy*uRelevo,1.)+vec3(k*.35,0.));
   vec3 Nl=normalize(vec3(-Gx*uRelevo*.22,-Gy*uRelevo*.22,1.));
-  // luz de lado (de cima à esquerda, andando com a inclinação): o que é chapado não brilha, só o que encara a luz
-  vec2 az=vec2(-.55,-.5)+uLuz*.9; vec3 L=normalize(vec3(normalize(az+vec2(1e-4))*.85,.55)), H=normalize(L+vec3(0,0,1));   // ~33° de altura, gira com o ponteiro
+  vec2 az=vec2(-.45,-.45)-uLuz*.85; vec3 L=normalize(vec3(normalize(az+vec2(1e-4))*.85,.58)), H=normalize(L+vec3(0,0,1));
   float lum=dot(eu.rgb,vec3(.299,.587,.114));
-  // foil sob a impressão: mais nas partes claras (regata, pele com luz), em faixas que correm com a inclinação
-  float fase=dot(sA,vec2(1.5,-.95))*1.3+dot(Nl.xy,vec2(1.2,.8))*1.1+dot(uIncl,vec2(1.2,.9))*1.25;
+  float fase=dot(sA,vec2(1.5,-.95))*1.3+dot(Nl.xy,vec2(1.2,.8))*1.1-dot(uIncl,vec2(1.15,.85))*1.2;
   vec3 fc=arco(fase);
   float foil=smoothstep(.2,.8,lum), lobo=pow(max(dot(Nl,H),0.),10.);
-  vec3 c=eu.rgb+croma(fc)*uCorAlan*foil*(.25+.95*lobo);
-  c*=1.+(dot(N,L)-dot(vec3(0,0,1),L))*.08;                          // o volume, de leve
+  vec3 c=eu.rgb+croma(fc)*uCorAlan*foil*(.24+.92*lobo);
+  c*=1.+(dot(N,L)-dot(vec3(0,0,1),L))*.07;
   float esp=pow(max(dot(N,H),0.),40.)*uBrilho;
   c=1.-(1.-clamp(c,0.,1.))*(1.-mix(vec3(1.),fc,.4)*(esp*(.35+.65*foil)+lobo*.12*foil*min(1.,length(uIncl)*1.5)));
-  // borda: um fio de arco-íris que só acende com a figurinha inclinada
   float fio=eu.a*(1.-eu.a)*4.*min(1.,length(uIncl)*1.4);
   c=mix(c,c+croma(arco(fase+.25))*.5,fio*.6);
   c=reflexo(c,k);
@@ -120,12 +118,11 @@ void main(){
 
   const TW=reduz?'1.':'(.85+.15*sin(uT*(1.3+r3*2.)+r.y*6.283))';
   let fundo=null, eu=null, visivel=false, dentro=false, laco=0, t0=performance.now(), ult=0, escala=1, pronto=false;
-  const REPOUSO=[.25,-.2];
+  const REPOUSO=[.22,-.18];
   let incl=[9,9], atual=[0,0];
-  let olhos=null, recorte=null, dOlhos=.9, olhoDx='', caixa=[1,1];
-  const ouvintes=[];                                                // quem redesenha junto (a colagem viva)
+  let olhos=null, recorte=null, dOlhos=.88, olhoDx='', caixa=[1,1];
+  const ouvintes=[];
 
-  // um contexto por canvas, com o mesmo jeito de subir programa e textura
   function contexto(cls, opaco, fonte, nomes){
     const cv=document.createElement('canvas'); cv.className='holo-gl '+cls; cv.setAttribute('aria-hidden','true');
     const gl=cv.getContext('webgl',{alpha:!opaco,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:'low-power'});
@@ -153,14 +150,16 @@ void main(){
   const carrega=url=>new Promise((ok,erro)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=erro; im.src=url; });
   async function sobe(mascUrl){
     recorte=fig.querySelector('img.recorte'); olhos=fig.querySelector('.olhos');
-    if(!recorte) return;                                             // o retrato vivo ainda não montou os planos
+    if(!recorte) return;
     const [masc,prof,placa]=await Promise.all([carrega(mascUrl),carrega(dados.prof),carrega(dados.placa)]);
     if(!recorte.complete) await new Promise(r=>recorte.addEventListener('load',r,{once:true}));
-    // profundidade nos olhos: as brincadeiras andam junto com eles
-    let lerProf=()=>.6;
+    let lerProf=()=>.86;
     try{ const c=document.createElement('canvas'); c.width=prof.naturalWidth; c.height=prof.naturalHeight; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(prof,0,0);
       const px=g.getImageData(0,0,c.width,c.height).data, PW=c.width, PH=c.height;
-      lerProf=(x,y)=>px[(Math.min(PH-1,Math.max(0,Math.round(y*PH)))*PW+Math.min(PW-1,Math.max(0,Math.round(x*PW))))*4]/255;
+      c.width=c.height=0;
+      const bruto=(x,y)=>px[(Math.min(PH-1,Math.max(0,Math.round(y*PH)))*PW+Math.min(PW-1,Math.max(0,Math.round(x*PW))))*4]/255;
+      lerProf=(x,y)=>bruto(x,y)*.28+(bruto(x+.022,y)+bruto(x-.022,y)+bruto(x,y+.017)+bruto(x,y-.017))*.12
+        +(bruto(x+.044,y+.034)+bruto(x-.044,y-.034)+bruto(x+.044,y-.034)+bruto(x-.044,y+.034))*.06;
       dOlhos=OLHOS.reduce((s,[x,y])=>s+lerProf(x,y),0)/OLHOS.length; }catch(e){}
     fundo=contexto('fundo',true,FS_FUNDO.replace('TWINKLE',TW),['uPlaca','uMasc','uFlocos','uCor']);
     fundo.tex(placa,'uPlaca'); fundo.tex(masc,'uMasc'); fundo.tex(prof,'uProf');
@@ -169,15 +168,14 @@ void main(){
     eu.tex(recorte,'uEu'); eu.tex(prof,'uProf');
     eu.gl.uniform2f(eu.U.uTexel,1/prof.naturalWidth,1/prof.naturalHeight); eu.gl.uniform1f(eu.U.uCorAlan,AJUSTE.corAlan);
     eu.gl.uniform1f(eu.U.uRelevo,AJUSTE.relevo); eu.gl.uniform1f(eu.U.uBrilho,AJUSTE.brilho);
-    eu.cv.style.zIndex='2';                                          // o lugar do recorte, entre os rabiscos
+    eu.cv.style.zIndex='2';
     fig.insertBefore(fundo.cv,camada); fig.insertBefore(eu.cv,recorte);
     recorte.style.visibility='hidden'; fig.classList.add('holo-ok'); pronto=true;
-    // pra quem anda junto com o Alan: deslocamento em px (na caixa da foto) de um ponto com profundidade d
-    window.__retrato3d={ prof:lerProf, desl:d=>reduz?[0,0]:[atual[0]*(AJUSTE.foco-d)*AJUSTE.par*caixa[0], atual[1]*(AJUSTE.foco-d)*AJUSTE.par*.75*caixa[1]],
+    // deslocamento em px na mesma direção física do shader: (d - foco)
+    window.__retrato3d={ prof:lerProf, desl:d=>reduz?[0,0]:[atual[0]*(d-AJUSTE.foco)*AJUSTE.par*caixa[0], atual[1]*(d-AJUSTE.foco)*AJUSTE.par*.75*caixa[1]],
       ouvir:f=>ouvintes.push(f), pedeGiro:()=>pedePermissao&&toque&&!reduz&&performance.now()-giroUlt>2000 };
     tPronto=performance.now(); medir(); pede();
   }
-  // os canvas ocupam a mesma caixa da <img> (top -9%, 118%); a foto entra como no object-fit:cover 50% 40%
   function medir(){
     if(!pronto) return;
     const w=fig.clientWidth, h=fig.clientHeight*1.18, d=Math.min(devicePixelRatio||1,2), lim=Math.sqrt((toque?.9e6:1.3e6)/(w*h*d*d));
@@ -185,35 +183,29 @@ void main(){
     caixa=[dw,dh];
     [fundo,eu].forEach(({cv,gl,U})=>{ cv.width=Math.round(w*k); cv.height=Math.round(h*k); gl.viewport(0,0,cv.width,cv.height);
       gl.uniform4f(U.uCapa,(w-dw)*.5/w,(h-dh)*.4/h,dw/w,dh/h); gl.uniform1f(U.uAsp,w/h); });
-    incl=[9,9];                                                       // força redesenhar
-    if(w) desenha(entrada());                                         // mudar o tamanho limpou os buffers: pinta já, sem quadro preto
+    incl=[9,9];
+    if(w) desenha(entrada());
   }
-  // a inclinação é a do cartão (retratoVivo): mesma mola, mesmo respiro; sem ele, o ponteiro sobre a foto
   const palco=()=>fig.closest('.ret-palco');
   let proprio=[0,0];
   const parado=()=>reduz||document.documentElement.classList.contains('a11y-parado');
   function entrada(){ if(parado()) return [0,0]; const p=palco(); return p&&p.__m ? p.__m : proprio; }
   function desenha(m){
     atual=[m[0],m[1]];
-    const L=[Math.max(-1,Math.min(1,REPOUSO[0]+m[0]*1.1)),Math.max(-1,Math.min(1,REPOUSO[1]+m[1]*1.1))], tt=(performance.now()-t0)/1000;
+    const L=[Math.max(-1,Math.min(1,REPOUSO[0]+m[0]*1.05)),Math.max(-1,Math.min(1,REPOUSO[1]+m[1]*1.05))], tt=(performance.now()-t0)/1000;
     [fundo,eu].forEach(({gl,U})=>{ gl.uniform2f(U.uLuz,L[0],L[1]); gl.uniform2f(U.uIncl,m[0],m[1]); gl.uniform1f(U.uT,tt); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); });
     ouvintes.forEach(f=>f(m));
-    // as brincadeiras nos olhos acompanham o rosto (o .olhos já leva o --ipy da rolagem)
     if(olhos&&!reduz){ const [dx,dy]=window.__retrato3d.desl(dOlhos);
       const tr=`translate3d(${dx.toFixed(1)}px,calc(${dy.toFixed(1)}px + var(--ipy,0%)),0)`; if(tr!==olhoDx){ olhoDx=tr; olhos.style.transform=tr; } }
   }
-  // um laço só: redesenha quando a inclinação muda (a cada quadro se anda rápido, ~30 q/s se anda devagar);
-  // com o mouse em cima, o glitter cintila a ~30 q/s
-  // no respiro do cartão (ninguém mexendo), 12 q/s: o passo de inclinação entre dois desenhos não chega a 0,2 px
   let lentos=0, nq=0, tq=0, tPronto=0, per=1e9;
   function quadro(t){
     laco=0; if(!visivel||!pronto) return;
-    const dt=tq?t-tq:0; tq=t; if(dt&&dt<100) per=Math.min(per,dt);   // período real da tela (33 ms no modo economia)
+    const dt=tq?t-tq:0; tq=t; if(dt&&dt<100) per=Math.min(per,dt);
     const m=entrada(), d=Math.abs(m[0]-incl[0])+Math.abs(m[1]-incl[1]), rapido=d>.006, cint=dentro&&!parado();
     const p=palco(), resp=!cint&&!!(p&&p.__respira);
     if((rapido&&!resp)||((d>.0008||cint)&&t-ult>(resp?83:32))){
       incl=[m[0],m[1]]; ult=t;
-      // celular fraco: se a tela perde quadros de forma seguida enquanto mexe, desenha com menos pixels (uma vez)
       if(rapido&&!resp&&escala===1&&t-tPronto>3000){ if(dt>per*1.6&&dt<200) lentos++; if(++nq>60){ if(lentos>40){ escala=.75; medir(); } nq=lentos=0; } }
       desenha(m);
     }
@@ -221,20 +213,17 @@ void main(){
   }
   const pede=()=>{ if(!laco&&visivel&&pronto) laco=requestAnimationFrame(quadro); };
 
-  // sem o retrato vivo: o ponteiro sobre a foto inclina; reserva em CSS enquanto o WebGL não sobe
   fig.addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; const [x,y]=css(e);
     if(!pronto){ if(!alvoCss) alvoCss=requestAnimationFrame(()=>{ alvoCss=null; fig.style.setProperty('--hx',(20+x*60).toFixed(1)+'%'); fig.style.setProperty('--hy',(20+y*60).toFixed(1)+'%'); }); return; }
     proprio=[x*2-1,y*2-1]; },{passive:true});
   fig.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch') dentro=true; });
   fig.addEventListener('pointerleave',e=>{ if(e.pointerType==='touch') return; dentro=false; proprio=[0,0]; fig.style.removeProperty('--hx'); fig.style.removeProperty('--hy'); });
 
-  // celular: o giroscópio vira a inclinação do cartão. O "reto" acompanha devagar o jeito de segurar
   let giroLigado=false, b0=null, g0=null, ang0=0, giroUlt=-1e9;
-  const vira=d=>((d+540)%360)-180;                                   // diferença de ângulo sem o salto de ±180
+  const vira=d=>((d+540)%360)-180;
   function orienta(e){
     if(e.beta==null||e.gamma==null||parado()) return;
     giroUlt=performance.now();
-    // o "pra cima" do aparelho, reconstruído de beta/gamma: contínuo onde os ângulos pulam (deitado, de ponta-cabeça)
     const R=Math.PI/180, cb=Math.cos(e.beta*R), c=x=>Math.max(-1,Math.min(1,x));
     let ux=-cb*Math.sin(e.gamma*R), uy=Math.sin(e.beta*R); const uz=cb*Math.cos(e.gamma*R);
     const ang=(((screen.orientation&&screen.orientation.angle)||+window.orientation||0)+360)%360;
@@ -245,10 +234,8 @@ void main(){
     const x=c((g-g0)/12), y=c(vira(b-b0)/16), p=palco();
     if(p&&p.__entrada) p.__entrada(x,y); else proprio=[x,y];
   }
-  const giro=on=>{ if(!toque||reduz||on===giroLigado) return; giroLigado=on;   // a pausa do painel é checada a cada evento
+  const giro=on=>{ if(!toque||reduz||on===giroLigado) return; giroLigado=on;
     if(on) addEventListener('deviceorientation',orienta,{passive:true}); else { removeEventListener('deviceorientation',orienta); b0=g0=null; } };
-  // a escuta fica ligada sempre que o retrato aparece (no Android os eventos já chegam); onde o navegador exige
-  // permissão (iPhone), o primeiro toque na foto pede, e a partir daí os eventos começam a chegar
   const pedePermissao=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
   let pediu=false;
   if(pedePermissao&&toque&&!reduz) fig.addEventListener('click',()=>{ if(pediu) return; pediu=true;
@@ -257,8 +244,8 @@ void main(){
   let iniciado=false;
   function inicia(){
     if(iniciado||!dados) return; iniciado=true;
-    const u=camada&&getComputedStyle(camada).getPropertyValue('mask-image')||getComputedStyle(camada).getPropertyValue('-webkit-mask-image');
-    const url=(u.match(/url\("?([^")]+)"?\)/)||[])[1]; if(!url) return;
+    const u=camada&&(getComputedStyle(camada).getPropertyValue('mask-image')||getComputedStyle(camada).getPropertyValue('-webkit-mask-image'));
+    const url=(u&&u.match(/url\("?([^")]+)"?\)/)||[])[1]; if(!url) return;
     sobe(url).catch(err=>{ console.warn('retrato holográfico: fica o CSS',err); desliga(); });
   }
   new IntersectionObserver(es=>es.forEach(e=>{ visivel=e.isIntersecting; giro(visivel);

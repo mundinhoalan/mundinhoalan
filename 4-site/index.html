@@ -1946,7 +1946,7 @@ function TRACO(r){ return r&&r.p?`<svg class="tr" viewBox="0 0 1000 ${Math.round
    vêm sob demanda (intenção: hover na lista ou num card) e, com a home parada, uma a uma em segundo plano. */
 const PAGINAS={}, CARREGANDO={};
 /* Atualizar este selo em cada publicação evita que o Safari reutilize um case antigo. */
-const REV_PAGINAS='20261129-1055';
+const REV_PAGINAS='20261129-1520';
 window.__pagina=(id,html)=>{
   if(id==='pais-do-forro'){
     html=html.replace('<style data-comum="base"></style>','<style data-comum="base"></style><style>.pl-expande figure[style*="--media-focus"]>img,.pl-expande figure[style*="--media-focus"]>video{object-position:var(--media-focus)!important}</style>');
@@ -3633,8 +3633,8 @@ const SECOES=[
     const fundo=document.createElement('div'); fundo.className='rb fundo'; fig.appendChild(fundo);
     const recorte=document.createElement('img'); recorte.className='recorte'; recorte.alt=''; recorte.draggable=false; recorte.src=RECORTE_ALAN; fig.appendChild(recorte);
     const dentro=document.createElement('div'); dentro.className='rb dentro'; fig.appendChild(dentro);
-    const olhos=document.createElement('div'); olhos.className='olhos'; olhos.innerHTML='<div class="quad"><svg viewBox="0 0 800 1066" preserveAspectRatio="none"></svg></div>'; fig.appendChild(olhos);
-    const quad=olhos.firstChild, svgO=quad.firstChild;
+    const olhos=document.createElement('div'); olhos.className='olhos'; olhos.innerHTML='<div class="quad"></div>'; fig.appendChild(olhos);
+    const quad=olhos.firstChild;
     const frente=document.createElement('div'); frente.className='rb frente'; palco.appendChild(frente);
     const POOL=[...RABISCOS.sub, ...RABISCOS.cir, ...RAB_EXTRA];
     const CORES=['#FF32AB','#FFD21A','#2F5BFF','#3CF06A','#FF6B1A','#7A3CFF','#5CE1FF','#FF2E4D','#1F1712'];
@@ -3670,20 +3670,29 @@ const SECOES=[
         setTimeout(treme,600);
       }
     }
-    // olhos na foto oficial (px com a foto reduzida a 800 de largura); K = escala dos traços em relação à foto antiga
-    const OLHOS=[{x:310,y:431},{x:423,y:398}], K=2.2, QW=800, QH=1066, NS2='http://www.w3.org/2000/svg';
-    function traco(d, cor, w, atraso){ const p=document.createElementNS(NS2,'path'); p.setAttribute('d',d); p.setAttribute('pathLength','1');
-      p.style.stroke=cor; p.style.strokeWidth=w; svgO.appendChild(p); setTimeout(()=>p.classList.add('on'), atraso); return p; }
+    // olhos na foto oficial: 100% texturas reais em bitmap (RABISCOS.sub/cir + RAB_EXTRA), zero traço vetorial cru
+    const OLHOS=[{x:310,y:431},{x:423,y:398}], K=2.2, QW=800, QH=1066;
+    const SUB_RETO=RABISCOS.sub.filter((_,ix)=>[2,3,6,8,9,10].includes(ix)), SUB_OLHEIRA=RABISCOS.sub.filter((_,ix)=>[0,1,2,4,6,7,10].includes(ix));
+    function poeRisco(r, x, y, W, rot, cor, atraso, dur, altMin){
+      const i=document.createElement('i'), H=Math.max(altMin||0, W*r.a);
+      i.style.setProperty('--img',`url("${r.u}")`); i.innerHTML=TRACO(r); i.style.setProperty('--c',cor);
+      i.style.setProperty('--r',rot.toFixed(1)+'deg'); i.style.setProperty('--ang',Math.round(rnd(0,360))+'deg');
+      if(dur) i.style.setProperty('--tr-dur',dur);
+      i.style.left=(x/QW*100)+'%'; i.style.top=(y/QH*100)+'%'; i.style.width=(W/QW*100)+'%'; i.style.height=(H/QH*100)+'%';
+      quad.appendChild(i); setTimeout(()=>i.classList.add('on'), atraso); return i;
+    }
     function brincadeira(){
       const cor=pega(CORES.slice(0,8)), tipo=pega(['circula','circula','xis','xis','espiral','sublinha']);
-      if(tipo==='xis'){                                      // X nos dois olhos, traço por traço
-        const ps=[]; OLHOS.forEach((o,k)=>{ const s=rnd(15,19)*K, j=()=>rnd(-2,2)*K;
-          ps.push(traco(`M${o.x-s+j()} ${o.y-s+j()} L${o.x+s+j()} ${o.y+s+j()}`, cor, 5.5*K, 60+k*380));
-          ps.push(traco(`M${o.x+s+j()} ${o.y-s+j()} L${o.x-s+j()} ${o.y+s+j()}`, cor, 5.5*K, 240+k*380)); });
-        setTimeout(()=>ps.forEach(p=>{ p.style.transitionDuration='.2s'; p.classList.remove('on'); setTimeout(()=>p.remove(),260); }), rnd(1800,2800));
-      } else if(tipo==='sublinha'){                          // olheira riscada à mão
-        const ps=OLHOS.map((o,k)=>traco(`M${o.x-22*K} ${o.y+18*K} q${11*K} ${7*K} ${22*K} ${K} t${22*K} ${-2*K}`, cor, 4*K, 80+k*250));
-        setTimeout(()=>ps.forEach(p=>p.remove()), rnd(1600,2400));
+      if(tipo==='xis'){                                      // X nos dois olhos com pinceladas reais cruzadas
+        const els=[], f=SUB_RETO.length?SUB_RETO:RABISCOS.sub;
+        OLHOS.forEach((o,k)=>{ const w1=rnd(48,58)*K, w2=rnd(48,58)*K;
+          els.push(poeRisco(pega(f), o.x+rnd(-2,2)*K, o.y+rnd(-2,2)*K, w1, rnd(38,48), cor, 60+k*360, '.34s', 8.5*K));
+          els.push(poeRisco(pega(f), o.x+rnd(-2,2)*K, o.y+rnd(-2,2)*K, w2, rnd(-48,-38), cor, 220+k*360, '.34s', 8.5*K)); });
+        setTimeout(()=>els.forEach(i=>{ i.classList.remove('on'); setTimeout(()=>i.remove(),320); }), rnd(1900,2900));
+      } else if(tipo==='sublinha'){                          // olheira com traço real de giz/pincel
+        const f=SUB_OLHEIRA.length?SUB_OLHEIRA:RABISCOS.sub;
+        const els=OLHOS.map((o,k)=>poeRisco(pega(f), o.x, o.y+20*K, rnd(50,62)*K, rnd(-7,7), cor, 80+k*240, '.42s', 9*K));
+        setTimeout(()=>els.forEach(i=>i.remove()), rnd(1700,2500));
       } else {                                               // circula um olho (ou os dois), ou espiral hipnótica
         const alvos = tipo==='espiral' ? OLHOS : (Math.random()<.35 ? OLHOS : [pega(OLHOS)]);
         const pool = tipo==='espiral' ? RAB_EXTRA.filter(q=>q.a>.8&&q.a<1.3) : RABISCOS.cir;
@@ -3705,7 +3714,7 @@ const SECOES=[
     let mx=0,my=0,ax=0,ay=0,ult=-1e9;
     // v116: o retrato 3D (recursos/retrato-holo.js) lê a mesma inclinação e o giroscópio do celular entra por aqui
     palco.__m=[0,0]; palco.__entrada=(x,y)=>{ ax=x; ay=y; ult=performance.now(); };
-    palco.__tracos=POOL;                                                   // os traços do mundinho pra colagem viva
+    palco.__tracos=POOL; palco.__rabiscos=RABISCOS;                        // os traços do mundinho pra colagem viva
     addEventListener('pointermove',e=>{ if(!vivo||e.pointerType==='touch') return; const r=palco.getBoundingClientRect(); ax=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(innerWidth/2))); ay=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(innerHeight/2))); ult=performance.now(); },{passive:true});
     // o laço só roda com o retrato na tela; no respiro o CSS é escrito a ~30 q/s (a mola continua a cada quadro)
     let raf=0, ultE=0;
@@ -3720,8 +3729,8 @@ const SECOES=[
   }
   let __sobreIniciado=false;
   function iniciarSobre(){ if(__sobreIniciado) return; __sobreIniciado=true; try{ retratoVivo(); }catch(e){ console.warn('retrato',e); }
-    const arq=['recursos/retrato-holo-dados.js','recursos/retrato-holo.js','recursos/retrato-colagem.js'];
-    const prox=i=>{ if(i>=arq.length) return; const sc=document.createElement('script'); sc.src=arq[i]; sc.onload=()=>prox(i+1); sc.onerror=()=>prox(i+1); document.head.appendChild(sc); }; prox(0); }
+    const qv=location.protocol==='file:'?'':'?v='+REV_PAGINAS, arq=['recursos/retrato-holo-dados.js','recursos/retrato-holo.js','recursos/retrato-colagem.js'];
+    const prox=i=>{ if(i>=arq.length) return; const sc=document.createElement('script'); sc.src=arq[i]+qv; sc.onload=()=>prox(i+1); sc.onerror=()=>prox(i+1); document.head.appendChild(sc); }; prox(0); }
   try{ rabiscarSite(); }catch(e){ console.warn('rabiscos',e); }
 
   /* ---------- tipografia padrão dentro das páginas de case ----------
@@ -4539,6 +4548,73 @@ html:not(.dsb-trava) body.pronto.rolando-baixo:not(.home-ativa):not(.menu-aberto
 }
 html.a11y-parado #dicaRolar.on .dr-g,html.a11y-parado #dicaRolar.on .dr-haste,html.a11y-parado #dicaRolar.on .dr-asa{
   animation:none!important;stroke-dashoffset:0!important;opacity:1!important}
+
+/* ---------- coreografia de fim de case (#conviteProx · v43):
+   ao chegar ao pé de um case, a cabecinha do personagem (cores próprias: cabelo rosa #FF32AB, retícula, contorno marrom,
+   três olhos piscando em ciclos dessincronizados) espia até a altura dos olhos sobre a crista rosa da cortina (#FF32AB —
+   nunca em fundo neutro), enquanto a setinha de rolagem percorre uma curva em trim-path do centro para o lado direito dele
+   e desabrocha apontando para cima, convidando a puxar o próximo projeto. ---------- */
+#conviteProx{position:fixed;left:50%;bottom:0;z-index:84;width:220px;height:92px;margin-left:-110px;padding:0;border:0;
+  background:none;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:opacity .28s cubic-bezier(.22,1,.36,1),visibility 0s linear .28s}
+#conviteProx.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .26s cubic-bezier(.22,1,.36,1),visibility 0s}
+#conviteProx.cedendo{opacity:0!important;pointer-events:none!important;transition:opacity .14s ease!important}
+#conviteProx .cp-labio{position:absolute;left:50%;bottom:-1px;z-index:3;width:210px;height:11px;margin-left:-105px;display:block;
+  transform:translate3d(0,105%,0);transition:transform .46s cubic-bezier(.22,1.2,.36,1)}
+#conviteProx.on .cp-labio{transform:translate3d(0,0,0)}
+#conviteProx .cp-bon-caixa{position:absolute;left:50%;bottom:0;z-index:2;width:clamp(60px,6vw,78px);aspect-ratio:.918;
+  transform:translate3d(-50%,106%,0);will-change:transform;
+  transition:transform .56s cubic-bezier(.22,1.28,.36,1) .04s}
+#conviteProx.on .cp-bon-caixa{transform:translate3d(-50%,43%,0)}
+#conviteProx .cp-bon{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 62%}
+#conviteProx.on .cp-bon{animation:cpEspia 4.2s cubic-bezier(.45,.05,.55,.95) .65s infinite}
+#conviteProx:hover .cp-bon-caixa{transform:translate3d(-50%,38%,0)}
+@keyframes cpEspia{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  34%{transform:translate3d(0,-2px,0) rotate(-2deg)}
+  72%{transform:translate3d(0,-.6px,0) rotate(1.6deg)}
+}
+#conviteProx .cp-seta{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;fill:none;
+  stroke:#E6318A;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 1px 0 rgba(243,240,234,.55))}
+#conviteProx .cp-asa-ini{stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
+#conviteProx .cp-arco{stroke-dasharray:.185 1;stroke-dashoffset:-.815;opacity:0}
+#conviteProx .cp-asa-fim{stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
+#conviteProx.on .cp-asa-ini{animation:cpAsaIni .84s cubic-bezier(.4,0,.2,1) forwards}
+#conviteProx.on .cp-arco{animation:cpArco .84s cubic-bezier(.4,0,.2,1) forwards}
+#conviteProx.on .cp-asa-fim{animation:cpAsaFim .84s cubic-bezier(.22,1,.36,1) forwards}
+#conviteProx.on .cp-seta-finais{animation:cpPulsoCima 2.3s cubic-bezier(.42,0,.25,1) .88s infinite}
+@keyframes cpAsaIni{
+  0%{stroke-dashoffset:0;opacity:.95}
+  24%,100%{stroke-dashoffset:1;opacity:0}
+}
+@keyframes cpArco{
+  0%{stroke-dasharray:.17 1;stroke-dashoffset:0;opacity:.95}
+  44%{stroke-dasharray:.31 1;stroke-dashoffset:-.34;opacity:1}
+  82%{stroke-dasharray:.21 1;stroke-dashoffset:-.79;opacity:1}
+  100%{stroke-dasharray:.185 1;stroke-dashoffset:-.815;opacity:1}
+}
+@keyframes cpAsaFim{
+  0%,64%{stroke-dashoffset:1;opacity:0}
+  72%{opacity:1}
+  100%{stroke-dashoffset:0;opacity:1}
+}
+@keyframes cpPulsoCima{
+  0%,100%{transform:translate3d(0,0,0)}
+  46%{transform:translate3d(0,-5px,0)}
+  78%{transform:translate3d(0,-1.5px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #conviteProx,#conviteProx .cp-labio,#conviteProx .cp-bon-caixa{transition:opacity .15s linear!important}
+  #conviteProx.on .cp-bon,#conviteProx.on .cp-seta-finais{animation:none!important}
+  #conviteProx.on .cp-asa-ini{animation:none!important;opacity:0!important}
+  #conviteProx.on .cp-arco{animation:none!important;stroke-dasharray:.185 1!important;stroke-dashoffset:-.815!important;opacity:1!important}
+  #conviteProx.on .cp-asa-fim{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}
+}
+html.a11y-parado #conviteProx.on .cp-bon,html.a11y-parado #conviteProx.on .cp-seta-finais{animation:none!important}
+html.a11y-parado #conviteProx.on .cp-asa-ini{animation:none!important;opacity:0!important}
+html.a11y-parado #conviteProx.on .cp-arco{animation:none!important;stroke-dasharray:.185 1!important;stroke-dashoffset:-.815!important;opacity:1!important}
+html.a11y-parado #conviteProx.on .cp-asa-fim{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}
 </style>
 <button id="dicaRolar" type="button" tabindex="-1" aria-label="continuar rolando">
   <svg viewBox="0 0 24 28" aria-hidden="true">
@@ -4549,12 +4625,46 @@ html.a11y-parado #dicaRolar.on .dr-g,html.a11y-parado #dicaRolar.on .dr-haste,ht
     </g>
   </svg>
 </button>
+<button id="conviteProx" type="button" aria-label="continuar rolando para o próximo projeto">
+  <svg class="cp-labio" viewBox="0 0 210 13" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#FF32AB" d="M0 13 C52 13, 76 1.5, 105 1.5 S158 13, 210 13 Z"/>
+  </svg>
+  <span class="cp-bon-caixa" aria-hidden="true"><svg class="cp-bon" viewBox="254.2 22.8 54.1 59.1"></svg></span>
+  <svg class="cp-seta" viewBox="0 0 220 92" aria-hidden="true">
+    <path class="cp-asa-ini" pathLength="1" d="M104.5 34.5L110 40"/>
+    <path class="cp-asa-ini" pathLength="1" d="M115.5 34.5L110 40"/>
+    <g class="cp-seta-finais">
+      <path class="cp-arco" pathLength="1" d="M110 20L110 40C110 74 164 76 164 54L164 32"/>
+      <path class="cp-asa-fim" pathLength="1" d="M158.5 37.5L164 32"/>
+      <path class="cp-asa-fim" pathLength="1" d="M169.5 37.5L164 32"/>
+    </g>
+  </svg>
+</button>
 <script>
 (function(){
-  const B=document.body, R=document.documentElement, dica=document.getElementById('dicaRolar');
-  if(!B||!dica) return;
-  let ultY=window.scrollY||0, acumB=0, acumC=0, tParado=0, dicaOn=false;
+  const B=document.body, R=document.documentElement, dica=document.getElementById('dicaRolar'), convite=document.getElementById('conviteProx');
+  if(!B||!dica||!convite) return;
+  const host=document.getElementById('caseHost'), bonSvg=convite.querySelector('.cp-bon'), bonCaixa=convite.querySelector('.cp-bon-caixa');
+  let ultY=window.scrollY||0, acumB=0, acumC=0, tParado=0, tFim=0, dicaOn=false, conviteOn=false, bonMontado=false;
   const TEMPO_PARADO=3000;
+
+  function montaAvatarFim(){
+    if(bonMontado||!bonSvg) return;
+    const orig=document.querySelector('#curtain .c-rosto');
+    if(!orig||!orig.innerHTML) return;
+    bonSvg.innerHTML=orig.innerHTML;
+    try{
+      const bb=orig.getBBox();
+      if(bb&&bb.width>4&&bb.height>4){
+        bonSvg.setAttribute('viewBox',`${bb.x.toFixed(2)} ${bb.y.toFixed(2)} ${bb.width.toFixed(2)} ${bb.height.toFixed(2)}`);
+        bonCaixa.style.aspectRatio=(bb.width/bb.height).toFixed(4);
+      }
+    }catch(e){}
+    const ps=bonSvg.querySelectorAll('path');
+    if(ps[2]) ps[2].classList.add('pisca');
+    if(ps[3]) ps[3].classList.add('pisca3');
+    bonMontado=true;
+  }
 
   function pagRolavel(){
     if(!B.classList.contains('pronto')||B.classList.contains('home-ativa')||B.classList.contains('menu-aberto')||R.classList.contains('dsb-trava')) return false;
@@ -4562,9 +4672,15 @@ html.a11y-parado #dicaRolar.on .dr-g,html.a11y-parado #dicaRolar.on .dr-haste,ht
     if(peca&&getComputedStyle(peca).display!=='none') return false;
     return true;
   }
+  function emCase(){
+    return pagRolavel()&&!!(host&&host.classList.contains('on'));
+  }
+  function metricasRolagem(){
+    const H=Math.max(R.scrollHeight||0, B.scrollHeight||0), maxY=Math.max(0, H - window.innerHeight), y=Math.max(0, window.scrollY||0);
+    return {H, maxY, y, falta:maxY - y};
+  }
   function faltaRolar(){
-    const H=Math.max(R.scrollHeight||0, B.scrollHeight||0);
-    return (H - window.innerHeight - (window.scrollY||0)) > 110;
+    return metricasRolagem().falta > 110;
   }
   function escondeDica(rapido){
     clearTimeout(tParado); tParado=0;
@@ -4573,12 +4689,49 @@ html.a11y-parado #dicaRolar.on .dr-g,html.a11y-parado #dicaRolar.on .dr-haste,ht
     if(rapido){ dica.classList.add('saindo'); setTimeout(()=>dica.classList.remove('saindo'),200); }
     dica.classList.remove('on');
   }
+  function escondeConvite(){
+    clearTimeout(tFim); tFim=0;
+    if(!conviteOn&&!convite.classList.contains('on')) return;
+    conviteOn=false;
+    convite.classList.remove('on','cedendo');
+  }
+  function mostraConvite(){
+    if(!emCase()) return;
+    const {maxY, falta}=metricasRolagem();
+    if(maxY<140||falta>64) return;
+    escondeDica(true);
+    montaAvatarFim();
+    const px=document.getElementById('puxa');
+    if(px&&px.classList.contains('on')) convite.classList.add('cedendo');
+    else convite.classList.remove('cedendo');
+    if(!conviteOn){
+      // reinicia as animações CSS de entrada para coreografar a curva em toda chegada ao fim do case
+      convite.classList.remove('on');
+      void convite.offsetWidth;
+      convite.classList.add('on');
+      conviteOn=true;
+    }
+  }
+  function avaliaFim(imediato){
+    if(!emCase()){ escondeConvite(); return false; }
+    const {maxY, falta}=metricasRolagem();
+    if(maxY>=140 && falta<=56){
+      escondeDica(true);
+      if(!conviteOn && !tFim){
+        if(imediato) mostraConvite();
+        else tFim=setTimeout(()=>{ tFim=0; mostraConvite(); }, 160);
+      }
+      return true;
+    }
+    if(falta>105 || maxY<140) escondeConvite();
+    return conviteOn;
+  }
   function agendaDica(){
     clearTimeout(tParado); tParado=0;
-    if(!pagRolavel()) return;
+    if(!pagRolavel()||conviteOn) return;
     tParado=setTimeout(()=>{
       tParado=0;
-      if(pagRolavel()&&faltaRolar()){ dica.classList.remove('saindo'); dica.classList.add('on'); dicaOn=true; }
+      if(pagRolavel()&&!conviteOn&&faltaRolar()){ dica.classList.remove('saindo'); dica.classList.add('on'); dicaOn=true; }
     }, TEMPO_PARADO);
   }
   function mostraChrome(){
@@ -4587,12 +4740,11 @@ html.a11y-parado #dicaRolar.on .dr-g,html.a11y-parado #dicaRolar.on .dr-haste,ht
   }
 
   addEventListener('scroll', ()=>{
-    const y=Math.max(0, window.scrollY||0);
-    const H=Math.max(R.scrollHeight||0, B.scrollHeight||0), maxY=Math.max(0, H - window.innerHeight);
-    if(!pagRolavel()){ ultY=y; mostraChrome(); escondeDica(false); return; }
-    // ignora bounce elástico no topo e no fundo do Safari/iOS
-    if(y<=48){ ultY=y; mostraChrome(); escondeDica(false); agendaDica(); return; }
-    if(y>=maxY-4){ ultY=Math.min(y,maxY); escondeDica(true); return; }
+    const {maxY, y, falta}=metricasRolagem();
+    if(!pagRolavel()){ ultY=y; mostraChrome(); escondeDica(false); escondeConvite(); return; }
+    if(y<=48){ ultY=y; mostraChrome(); escondeDica(false); escondeConvite(); agendaDica(); return; }
+    if(avaliaFim(false)){ ultY=Math.min(y,maxY); return; }
+    if(falta<=4){ ultY=Math.min(y,maxY); escondeDica(true); return; }
     const dy=y-ultY; ultY=y;
     if(Math.abs(dy)<0.5) return;
     if(dy>0){
@@ -4607,20 +4759,35 @@ html.a11y-parado #dicaRolar.on .dr-g,html.a11y-parado #dicaRolar.on .dr-haste,ht
     agendaDica();
   }, {passive:true});
 
-  // ao abrir case, seção, menu ou redimensionar, reavalia o estado e reinicia o relógio de 3s
-  new MutationObserver(()=>{
-    if(!pagRolavel()){ mostraChrome(); escondeDica(false); }
-    else { if((window.scrollY||0)<=48) mostraChrome(); escondeDica(false); agendaDica(); }
-  }).observe(B, {attributes:true, attributeFilter:['class']});
-  addEventListener('resize', ()=>{ if(!faltaRolar()) escondeDica(false); else if(!dicaOn&&!tParado) agendaDica(); }, {passive:true});
+  // sincroniza handoff instantâneo com #puxa: quando a pessoa puxa de fato, #conviteProx cede lugar à onda real
+  function vigiaPuxa(){
+    const px=document.getElementById('puxa');
+    if(!px) return false;
+    new MutationObserver(()=>{
+      if(px.classList.contains('on')){
+        clearTimeout(tFim); tFim=0;
+        if(conviteOn) convite.classList.add('cedendo');
+      } else if(conviteOn){
+        if(emCase()&&metricasRolagem().falta<=56) setTimeout(()=>{ if(conviteOn&&!px.classList.contains('on')) convite.classList.remove('cedendo'); }, 220);
+        else escondeConvite();
+      }
+    }).observe(px, {attributes:true, attributeFilter:['class']});
+    return true;
+  }
+  if(!vigiaPuxa()) addEventListener('load', vigiaPuxa, {once:true});
 
-  // WCAG 2.4.11 (Focus Not Obscured): se o teclado focar qualquer controle recolhido, revela imediatamente
+  new MutationObserver(()=>{
+    if(!pagRolavel()){ mostraChrome(); escondeDica(false); escondeConvite(); }
+    else { if((window.scrollY||0)<=48) mostraChrome(); escondeDica(false); escondeConvite(); avaliaFim(false); agendaDica(); }
+  }).observe(B, {attributes:true, attributeFilter:['class']});
+  if(host) new MutationObserver(()=>{ escondeConvite(); avaliaFim(false); }).observe(host, {attributes:true, attributeFilter:['class']});
+  addEventListener('resize', ()=>{ avaliaFim(true); if(!faltaRolar()) escondeDica(false); else if(!dicaOn&&!tParado&&!conviteOn) agendaDica(); }, {passive:true});
+
   addEventListener('focusin', e=>{
     const t=e.target;
     if(t&&t.closest&&t.closest('#nav,#navpill,#topo,#lateral,.a11y-raiz')) mostraChrome();
   });
 
-  // clique opcional na setinha avança suavemente ~68% da tela
   dica.addEventListener('click', ()=>{
     escondeDica(true);
     const passo=Math.round(window.innerHeight*0.68);
@@ -4628,8 +4795,19 @@ html.a11y-parado #dicaRolar.on .dr-g,html.a11y-parado #dicaRolar.on .dr-haste,ht
     window.scrollBy({top:passo, behavior:redu?'auto':'smooth'});
   });
 
-  if(document.readyState==='complete') agendaDica();
-  else addEventListener('load', agendaDica, {once:true});
+  // clique/toque opcional no avatar + seta no fim do case avança para o próximo projeto
+  convite.addEventListener('click', ()=>{
+    escondeConvite();
+    const btnProx=document.querySelector('#lateral .lat-prox');
+    if(btnProx){ btnProx.click(); return; }
+    try{
+      const s=window.__site;
+      if(s&&s.projetos){ const ps=s.projetos(); if(ps.length) s.abrirProjeto(0,1); }
+    }catch(e){}
+  });
+
+  if(document.readyState==='complete'){ avaliaFim(false); agendaDica(); }
+  else addEventListener('load', ()=>{ avaliaFim(false); agendaDica(); }, {once:true});
 })();
 </script>
 <!-- ui-leitura:fim -->
